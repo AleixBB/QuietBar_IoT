@@ -21,9 +21,9 @@
 #include "tensorflow/lite/micro/micro_mutable_op_resolver.h"
 #include "tensorflow/lite/schema/schema_generated.h"
 
-#include "model_c6.h"    /* model_int8[], IN_*_SCALE/ZERO, OUT_* */
-#include "mel_bank.h"    /* mel_bank[32][257] */
-#include "norm_params.h" /* LOGMEL_MU/SD, VIB_MU/SD */
+#include "model/model_c6.h"    /* model_int8[], IN_*_SCALE/ZERO, OUT_* */
+#include "model/mel_bank.h"    /* mel_bank[32][257] */
+#include "model/norm_params.h" /* LOGMEL_MU/SD, VIB_MU/SD */
 
 #ifndef M_PI
 #define M_PI 3.14159265358979323846

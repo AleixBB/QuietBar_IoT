@@ -17,5 +17,5 @@ west flash
 ```
 Los headers del modelo (`model_c6.h`, `mel_bank.h`, `norm_params.h`) se generan con:
 ```
-cd ../ && python scripts/export_firmware_assets.py
+python scripts/export_firmware_assets.py (desde IoT/) y copiar a model/
 ```
