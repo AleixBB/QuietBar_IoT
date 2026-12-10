@@ -10,11 +10,15 @@ features de vibración → clase [fondo, voces, musica, trafico, arrastre] + gat
 - `arrastre` dispara la alerta inmediata; el resto usa la lógica de umbrales existente.
 - Edge (`main.py`): se suscribe a la clase y envía `eventClass`/`ood`/`confidence` al cloud.
 
-### Build y flash (requiere west + toolchain de Zephyr y módulo tflite-micro en el manifest)
+### Build y flash (autocontenido: el repo lleva su propio west.yml)
 ```
-west build -b nrf52840dk_nrf52840 . -- -DCONFIG_TFLITE_MICRO=y
+west init -l QuietBar_IoT        # descarga Zephyr v4.1.0 + tflite-micro (west.yml)
+cd QuietBar_IoT && west update
+west build -b nrf52840dk_nrf52840 . --pristine
 west flash
 ```
+La dependencia TFLite Micro ya no la tiene que poner quien compila: `west.yml`
+en la raiz del repo la declara (proyecto `tflite-micro` de zephyrproject-rtos).
 Los headers del modelo (`model_c6.h`, `mel_bank.h`, `norm_params.h`) se generan con:
 ```
 python scripts/export_firmware_assets.py (desde IoT/) y copiar a model/
