@@ -9,6 +9,7 @@
 #include <zephyr/bluetooth/gatt.h>
 #include <stdio.h>
 #include <math.h>
+#include "tinyml.h"
 
 /* ==========================================
    1. PARAMETROS DE FUNCIONAMIENTO
@@ -33,6 +34,10 @@
 #define BT_UUID_ACCEL_CHAR_VAL \
     BT_UUID_128_ENCODE(0x12345678, 0x1234, 0x5678, 0x1234, 0x56789abcdef2)
 
+/* Caracteristica TinyML: clase + flag OOD + confianza (4 bytes) */
+#define BT_UUID_CLASS_CHAR_VAL \
+    BT_UUID_128_ENCODE(0x12345678, 0x1234, 0x5678, 0x1234, 0x56789abcdef3)
+
 #define BT_UUID_SOUND_SERVICE \
     BT_UUID_DECLARE_128(BT_UUID_SOUND_SERVICE_VAL)
 
@@ -42,10 +47,16 @@
 #define BT_UUID_ACCEL_CHAR \
     BT_UUID_DECLARE_128(BT_UUID_ACCEL_CHAR_VAL)
 
+#define BT_UUID_CLASS_CHAR \
+    BT_UUID_DECLARE_128(BT_UUID_CLASS_CHAR_VAL)
+
    //3. VARIABLES GLOBALES
 
 static uint16_t sound_level_val = 0;
 static uint16_t accel_magnitude_val = 0;
+
+/* Resultado TinyML: {cls, ood, conf_centi} - 4 bytes para BLE */
+static uint8_t class_val[4] = { 5, 1, 0, 0 };
 
 static struct bt_conn *current_conn = NULL;
 
@@ -94,6 +105,21 @@ BT_GATT_SERVICE_DEFINE(quietbar_svc,
         NULL,
         NULL,
         &accel_magnitude_val
+    ),
+
+    BT_GATT_CCC(
+        ccc_cfg_changed,
+        BT_GATT_PERM_READ | BT_GATT_PERM_WRITE
+    ),
+
+    /* Característica 3: Clasificación TinyML (clase + OOD + confianza) */
+    BT_GATT_CHARACTERISTIC(
+        BT_UUID_CLASS_CHAR,
+        BT_GATT_CHRC_READ | BT_GATT_CHRC_NOTIFY,
+        BT_GATT_PERM_READ,
+        NULL,
+        NULL,
+        &class_val
     ),
 
     BT_GATT_CCC(
@@ -257,6 +283,22 @@ int main(void)
         return 0;
     }
 
+    /* --------------------------------------
+       Inicializar TinyML (modelo INT8 en flash)
+       -------------------------------------- */
+    if (tinyml_init() != 0) {
+        printk("ERROR: tinyml_init fallo (el device sigue con umbrales)\n");
+    }
+
+    /* Hilo de inferencia TinyML: ventana de 0.5 s continua en segundo plano */
+    static struct k_thread tinyml_thread_data;
+    static K_THREAD_STACK_DEFINE(tinyml_stack, 8192);
+    k_thread_create(&tinyml_thread_data, tinyml_stack,
+                    K_THREAD_STACK_SIZEOF(tinyml_stack),
+                    tinyml_thread_fn, NULL, NULL, NULL,
+                    5, 0, K_NO_WAIT);
+    k_thread_name_set(&tinyml_thread_data, "tinyml");
+
        //Mensaje de inicio
 
     printk("\n");
@@ -416,6 +458,29 @@ int main(void)
                         &accel_magnitude_val,
                         sizeof(accel_magnitude_val)
                     );
+
+                    /* Enviar clase TinyML (attrs[8] = caracteristica 3) */
+                    class_val[0] = g_tinyml_result.cls;
+                    class_val[1] = g_tinyml_result.ood;
+                    class_val[2] = (uint8_t)(g_tinyml_result.conf_centi & 0xFF);
+                    class_val[3] = (uint8_t)(g_tinyml_result.conf_centi >> 8);
+                    bt_gatt_notify(
+                        current_conn,
+                        &quietbar_svc.attrs[8],
+                        &class_val,
+                        sizeof(class_val)
+                    );
+                }
+
+                /* Alerta inmediata si el modelo detecta arrastre */
+                if (g_tinyml_result.cls == 4 && !g_tinyml_result.ood) {
+                    if (!in_alert_mode) {
+                        in_alert_mode = true;
+                        current_interval = ALERT_INTERVAL_MS;
+                        printk("!!! ALERTA QUIETBAR (TinyML: arrastre, conf=%u%%) !!!\n",
+                               g_tinyml_result.conf_centi);
+                    }
+                    quiet_time_ms = 0;
                 }
 
 

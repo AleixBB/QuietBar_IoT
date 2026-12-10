@@ -6,8 +6,11 @@ CLOUD_URL = "https://quietvenue-backend-uab-avdfehandwdrf3dm.spaincentral-01.azu
 SERVICE_UUID = "12345678-1234-5678-1234-56789abcdef0"
 SOUND_UUID   = "12345678-1234-5678-1234-56789abcdef1"
 ACCEL_UUID   = "12345678-1234-5678-1234-56789abcdef2"
+CLASS_UUID   = "12345678-1234-5678-1234-56789abcdef3"  # TinyML: clase + OOD + conf
 
-state = {"sound": None, "accel": None}
+CLASS_NAMES = ["fondo", "voces", "musica", "trafico", "arrastre"]
+
+state = {"sound": None, "accel": None, "cls": None}
 
 def send_to_cloud():
     payload = {
@@ -16,6 +19,10 @@ def send_to_cloud():
         "soundAdc": state["sound"],
         "accelMs2": round(state["accel"], 2),
         "source": "hardware_live",
+        # resultado TinyML del device (None si aun no ha llegado)
+        "eventClass": CLASS_NAMES[state["cls"]["cls"]] if state["cls"] and state["cls"]["cls"] < 5 else "unknown",
+        "ood": bool(state["cls"]["ood"]) if state["cls"] else None,
+        "confidence": round(state["cls"]["conf"] / 100.0, 3) if state["cls"] else None,
     }
     try:
         r = requests.post(CLOUD_URL, json=payload, timeout=5)
@@ -23,6 +30,17 @@ def send_to_cloud():
     except requests.RequestException as e:
         print(f"[CLOUD ERROR] {e}")
     state["sound"] = state["accel"] = None
+    state["cls"] = None
+
+
+def on_class(_, data: bytearray):
+    # 4 bytes: cls, ood, conf_centi little-endian
+    cls = data[0]
+    ood = data[1]
+    conf = int.from_bytes(data[2:4], "little")
+    state["cls"] = {"cls": cls, "ood": ood, "conf": conf}
+    print(f"[TinyML] clase={CLASS_NAMES[cls] if cls < 5 else 'unknown'} "
+          f"ood={bool(ood)} conf={conf / 100.0:.2f}")
 
 def on_sound(_, data: bytearray):
     state["sound"] = int.from_bytes(data[:2], "little")
@@ -48,7 +66,8 @@ async def main():
             async with BleakClient(device) as client:
                 await client.start_notify(SOUND_UUID, on_sound)
                 await client.start_notify(ACCEL_UUID, on_accel)
-                print("Suscrito a sonido y aceleración.")
+                await client.start_notify(CLASS_UUID, on_class)
+                print("Suscrito a sonido, aceleración y clase TinyML.")
                 while client.is_connected:
                     await asyncio.sleep(1)
         except Exception as e:
