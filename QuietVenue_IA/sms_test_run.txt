@@ -1,0 +1,54 @@
+=== test SMS (IOKit HID) — 2026-12-12 13:51:34 ===
+[proc] uid=501 euid=501 python=3.14.2 macOS=27.2 arch=arm64
+[tryall] ===== 1) permiso TCC Input Monitoring =====
+[tryall] IOHIDCheckAccess(listen) = True
+[tryall] ===== 2) servicio SMS (0xFF00/3) =====
+[tryall]   class=AppleHIDTransportHIDDevice
+[tryall]   ReportInterval = 8000
+[tryall]   SensorPropertyReportingState = None
+[tryall]   SensorPropertyPowerState = None
+[tryall]   MaxInputReportSize = 108
+[tryall]   Transport = SPI
+[tryall]   Product = Apple Internal Keyboard / Trackpad
+[tryall]   VendorID = 1452
+[tryall]   ProductID = 641
+[tryall] ===== 3) wake: registro IOKit =====
+[tryall]   set SensorPropertyReportingState=1 en servicio HID -> rc=-536870201
+[tryall]   set SensorPropertyPowerState=1 en servicio HID -> rc=-536870201
+[tryall]   set ReportInterval=8000 en servicio HID -> rc=-536870201
+[tryall]   padre: AppleHIDTransportInterface / InterfaceName=Accelerometer
+[tryall]     set SensorPropertyReportingState=1 en AppleHIDTransportInterface -> rc=-536870206
+[tryall]     set SensorPropertyPowerState=1 en AppleHIDTransportInterface -> rc=-536870206
+[tryall]     set ReportInterval=8000 en AppleHIDTransportInterface -> rc=-536870206
+[tryall]   padre: AppleHIDTransportProtocolHIDSPI / InterfaceName=None
+[tryall]   padre: AppleHIDTransportDeviceSPI / InterfaceName=None
+[tryall]   AppleSPUHIDDriver #1: wake rcs=[0, 0, 0]
+[tryall]   AppleSPUHIDDriver #2: wake rcs=[0, 0, 0]
+[tryall] ===== 4) GetReport (sondeo) =====
+[tryall]   open(0) rc=0
+[tryall]   GetReport id=0xC0 -> rc=-536870201 (0xe00002c7) len=256
+[tryall]   GetReport id=0x00 -> rc=-536870201 (0xe00002c7) len=256
+[tryall] ===== 5) wake: IOHIDDeviceSetProperty (device abierto) =====
+[tryall]   SetProperty SensorPropertyReportingState=1 -> True
+[tryall]   SetProperty SensorPropertyPowerState=1 -> True
+[tryall]   SetProperty ReportInterval=8000 -> True
+[tryall] ===== 6) callback 3.0s (open normal) =====
+[tryall]   reports=0 tipos={}
+[tryall] ===== 7) reintento con seize=1 =====
+[tryall]   reports=0 tipos={}
+[tryall] ===== 8) wake en los drivers SPI del top-case =====
+[tryall]   (SensorPropertyReportingState/PowerState sobre AppleHIDTransportProtocolHIDSPI y AppleHIDTransportDeviceSPI;
+[tryall]    ReportInterval NO se toca para no afectar a teclado/trackpad)
+[tryall]   AppleHIDTransportProtocolHIDSPI #1: wake rcs={'SensorPropertyReportingState': -536870201, 'SensorPropertyPowerState': -536870201}
+[tryall]   AppleHIDTransportDeviceSPI #1: wake rcs={'SensorPropertyReportingState': -536870201, 'SensorPropertyPowerState': -536870201}
+[tryall]   (ningún driver SPI aceptó el wake; sin recount)
+[tryall] ===== 9) inventario AppleSPUHIDDevice =====
+[tryall]   usage=255 (page=65280) class=AppleSPUHIDDevice MaxInputReportSize=1
+[tryall]   usage=4 (page=65280) class=AppleSPUHIDDevice MaxInputReportSize=55
+[tryall] ===== 10) control: AppleSPUHIDDevice als (usage 4) =====
+[tryall]   ALS reports=29 tipos={(0, 55): 29}
+[tryall]   primer report ALS (hex): ec645700006b47334487000000780100005e0100008e00000049030000940f2c430000000003000000000106bd4545147c0100147c0100
+[tryall] ===== 11) sonda en vivo wakehint (usage 255) =====
+[tryall]   *** AGITA o GOLPEA suavemente el MacBook durante los próximos 7 s ***
+[tryall]   wakehint reports=0 tipos={}
+[tryall]   (si wakehint solo reporta al despertar/mover el portátil, podría servir de señal de movimiento real)

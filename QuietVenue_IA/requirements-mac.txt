@@ -1,0 +1,14 @@
+# Dependencias de la demo Quiet Venue M1 en macOS arm64.
+# Requiere Python 3.14 (los wheels arm64 de ai-edge-litert llegan hasta cp314;
+# pyobjc-framework-IOKit ya no se publica, por eso el SMS se lee vía ctypes).
+# Instalar con el python3.14 de Homebrew:
+#   /opt/homebrew/bin/python3.14 -m venv .venv && source .venv/bin/activate
+#   pip install -r requirements-mac.txt
+ai-edge-litert>=2.4      # intérprete LiteRT (carga model/model_int8.tflite)
+numpy>=2
+sounddevice              # micrófono vía CoreAudio (PortAudio)
+soxr                     # remuestreo a 16 kHz si el mic no da 16 kHz nativo
+soundfile                # lectura de wav para --wav
+librosa                  # log-mel idéntico al entrenamiento (fallback numpy+mel_bank.h si falta)
+# pyobjc-framework-CoreMotion NO expone el acelerómetro en MacBook Air M1
+# (isAccelerometerAvailable == False); el SMS se lee por IOKit vía ctypes.

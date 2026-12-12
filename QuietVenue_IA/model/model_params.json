@@ -1,0 +1,124 @@
+{
+  "project": "Quiet Venue M1 - demo MacBook M1 (2020) con sensores integrados",
+  "model": "export/model_int8.tflite",
+  "model_inputs": {
+    "logmel": [
+      1,
+      32,
+      31,
+      1
+    ],
+    "vib": [
+      1,
+      12
+    ]
+  },
+  "model_output": [
+    1,
+    5
+  ],
+  "quantization_note": "Leer scale/zero_point en runtime desde interpreter.get_input_details()/get_output_details(); export/model_c6.h tiene los SCALE a 0 (no usar).",
+  "classes": [
+    "fondo",
+    "voces",
+    "musica",
+    "trafico",
+    "arrastre"
+  ],
+  "ood_index": 5,
+  "audio": {
+    "sample_rate": 16000,
+    "window_samples": 8000,
+    "hop_samples": 4000,
+    "fft_size": 512,
+    "hop_fft": 256,
+    "n_mels": 32,
+    "fmin": 20,
+    "fmax": 8000,
+    "logmel_clip": [
+      -80.0,
+      0.0
+    ],
+    "logmel_frames_kept": 31,
+    "int16_to_float": 3.0517578125e-05
+  },
+  "vibration": {
+    "odr_hz": 400,
+    "samples_per_window": 200,
+    "axes": 3,
+    "clip_g": 2.0,
+    "bands_hz": [
+      [
+        0,
+        25
+      ],
+      [
+        25,
+        100
+      ],
+      [
+        100,
+        200
+      ]
+    ],
+    "features": [
+      "rms_x",
+      "rms_y",
+      "rms_z",
+      "std_x",
+      "std_y",
+      "std_z",
+      "jerk_x",
+      "jerk_y",
+      "jerk_z",
+      "band_0_25",
+      "band_25_100",
+      "band_100_200"
+    ]
+  },
+  "logmel_norm": {
+    "mu": -40.66386032,
+    "sd": 20.95334816
+  },
+  "vib_norm": {
+    "mu": [
+      0.1439553,
+      0.1363071,
+      0.5846534,
+      0.1068791,
+      0.09939503,
+      0.105393,
+      0.4968909,
+      0.4777269,
+      0.4794931,
+      9410.094,
+      42.28016,
+      15.54171
+    ],
+    "sd": [
+      0.2818017,
+      0.2636567,
+      0.5202721,
+      0.288545,
+      0.269569,
+      0.2869467,
+      1.303704,
+      1.265992,
+      1.270495,
+      11476.52,
+      167.5816,
+      63.50818
+    ]
+  },
+  "class_bias": [
+    -0.6,
+    0.0,
+    0.5,
+    0.0,
+    -0.4
+  ],
+  "class_bias_source": "QuietBar_IoT/src/tinyml.cpp (calibrado en val, training/evaluate.py)",
+  "ood_conf_threshold": 0.85,
+  "ood_rule": "si conf < ood_conf_threshold -> clase = ood_index (unknown)",
+  "aggregation": "media de probabilidades de las ultimas 8 ventanas (hop 0.25 s)"
+}

@@ -1,0 +1,60 @@
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+[model] contrato en runtime:
+  IN  serving_default_logmel:0     shape=[np.int32(1), np.int32(32), np.int32(31), np.int32(1)] dtype=float32 scale=0.0 zero=0
+  IN  serving_default_vib:0        shape=[np.int32(1), np.int32(12)] dtype=float32 scale=0.0 zero=0
+  OUT StatefulPartitionedCall:0    shape=[np.int32(1), np.int32(5)] dtype=float32 scale=0.0 zero=0
+  (scale=0 en E/S: el grafo cuantiza internamente; se entra float32, igual que evaluate.py con scale==0)
+[selftest] librosa=sí
+[selftest] |librosa - numpy_fallback|_max = 0.0000 (shape (32, 31))
+t=   0.0s  clase=unknown (OOD)  conf=0.53
+    fondo    |█████████████           | 0.53
+    voces    |███                     | 0.14
+    musica   |██████                  | 0.23
+    trafico  |██                      | 0.09
+    arrastre |                        | 0.00
+  entrada: 'silencio' -> pred=unknown conf=0.532 shapes logmel(32, 31) vib(12,)
+t=   0.0s  clase=musica         conf=0.99
+    fondo    |                        | 0.00
+    voces    |                        | 0.00
+    musica   |████████████████████████| 0.99
+    trafico  |                        | 0.00
+    arrastre |                        | 0.00
+  entrada: 'tono 440 Hz' -> pred=musica conf=0.994 shapes logmel(32, 31) vib(12,)
+t=   0.0s  clase=fondo          conf=1.00
+    fondo    |████████████████████████| 1.00
+    voces    |                        | 0.00
+    musica   |                        | 0.00
+    trafico  |                        | 0.00
+    arrastre |                        | 0.00
+  entrada: 'ruido blanco' -> pred=fondo conf=1.000 shapes logmel(32, 31) vib(12,)
+t=   0.0s  clase=musica         conf=0.92
+    fondo    |██                      | 0.07
+    voces    |                        | 0.00
+    musica   |██████████████████████  | 0.92
+    trafico  |                        | 0.00
+    arrastre |                        | 0.00
+  entrada: 'voz sintética' -> pred=musica conf=0.924 shapes logmel(32, 31) vib(12,)
+t=   0.0s  clase=musica         conf=1.00
+    fondo    |                        | 0.00
+    voces    |                        | 0.00
+    musica   |████████████████████████| 1.00
+    trafico  |                        | 0.00
+    arrastre |                        | 0.00
+  entrada: 'música sintética' -> pred=musica conf=1.000 shapes logmel(32, 31) vib(12,)
+t=   0.0s  clase=unknown (OOD)  conf=0.68
+    fondo    |██████                  | 0.23
+    voces    |█                       | 0.02
+    musica   |█                       | 0.06
+    trafico  |████████████████        | 0.68
+    arrastre |                        | 0.00
+  entrada: 'tráfico sintético' -> pred=unknown conf=0.684 shapes logmel(32, 31) vib(12,)
+t=   0.0s  clase=musica         conf=0.96
+    fondo    |                        | 0.00
+    voces    |                        | 0.00
+    musica   |███████████████████████ | 0.96
+    trafico  |                        | 0.00
+    arrastre |█                       | 0.04
+  entrada: 'arrastre sintético' -> pred=musica conf=0.965 shapes logmel(32, 31) vib(12,)
+[selftest] gate OOD con tono 7.9 kHz: clase=unknown conf=0.720 (esperado 'unknown' si conf<0.85)
+[selftest] vibración fuerte + silencio: clase=arrastre conf=1.000 (esperado 'arrastre')
+[selftest] OK: pipeline [1,32,31,1]+[1,12] -> clase+conf+OOD verificado

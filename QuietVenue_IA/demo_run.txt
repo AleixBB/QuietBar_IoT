@@ -1,0 +1,1991 @@
+=== Quiet Venue M1 — demo en vivo 2026-12-12 13:13:03 ===
+clases: ['fondo', 'voces', 'musica', 'trafico', 'arrastre'] + unknown (OOD thr=0.85) | ventana 0.5 s, hop 0.25 s
+[sensors] micrófono: device=3 (16 kHz nativo)
+[sensors] SMS vía IOKit no disponible: IOHIDDeviceGetReport rc=-536870201 (0xe00002c7); en macOS reciente hace falta permiso de Input Monitoring o ejecutar con sudo
+[sensors] usando --vib-source synthetic (ruido gaussiano leve)
+[sensors] vibración: fuente=synthetic [AVISO: SMS no accesible; vibración SINTÉTICA]
+[live] Ctrl-C para terminar. Genera: silencio / habla / música / tráfico / arrastra el MacBook.
+t=   2.0s  clase=fondo          conf=0.91  agg=fondo
+    fondo    |██████████████████████  | 0.91
+    voces    |                        | 0.01
+    musica   |█                       | 0.03
+    trafico  |█                       | 0.05
+    arrastre |                        | 0.00
+t=   2.0s  clase=fondo          conf=0.98  agg=fondo
+    fondo    |███████████████████████ | 0.98
+    voces    |                        | 0.00
+    musica   |                        | 0.00
+    trafico  |█                       | 0.02
+    arrastre |                        | 0.00
+t=   2.0s  clase=fondo          conf=0.94  agg=fondo
+    fondo    |███████████████████████ | 0.94
+    voces    |                        | 0.00
+    musica   |                        | 0.00
+    trafico  |█                       | 0.06
+    arrastre |                        | 0.00
+t=   2.0s  clase=unknown (OOD)  conf=0.75  agg=fondo
+    fondo    |██████████████████      | 0.75
+    voces    |█                       | 0.03
+    musica   |                        | 0.02
+    trafico  |█████                   | 0.20
+    arrastre |                        | 0.00
+t=   2.0s  clase=fondo          conf=0.99  agg=fondo
+    fondo    |████████████████████████| 0.99
+    voces    |                        | 0.00
+    musica   |                        | 0.00
+    trafico  |                        | 0.01
+    arrastre |                        | 0.00
+t=   2.0s  clase=fondo          conf=0.96  agg=fondo
+    fondo    |███████████████████████ | 0.96
+    voces    |                        | 0.01
+    musica   |                        | 0.00
+    trafico  |█                       | 0.03
+    arrastre |                        | 0.00
+t=   2.1s  clase=fondo          conf=0.88  agg=fondo
+    fondo    |█████████████████████   | 0.88
+    voces    |                        | 0.02
+    musica   |                        | 0.01
+    trafico  |██                      | 0.09
+    arrastre |                        | 0.00
+t=   2.3s  clase=fondo          conf=0.90  agg=fondo
+    fondo    |██████████████████████  | 0.90
+    voces    |                        | 0.01
+    musica   |                        | 0.00
+    trafico  |██                      | 0.09
+    arrastre |                        | 0.00
+t=   2.6s  clase=unknown (OOD)  conf=0.79  agg=fondo
+    fondo    |███████████████████     | 0.79
+    voces    |                        | 0.01
+    musica   |                        | 0.00
+    trafico  |█████                   | 0.21
+    arrastre |                        | 0.00
+t=   2.8s  clase=fondo          conf=0.94  agg=fondo
+    fondo    |██████████████████████  | 0.94
+    voces    |                        | 0.01
+    musica   |                        | 0.00
+    trafico  |█                       | 0.06
+    arrastre |                        | 0.00
+t=   3.0s  clase=unknown (OOD)  conf=0.46  agg=unknown
+    fondo    |██████████              | 0.40
+    voces    |█                       | 0.03
+    musica   |███████████             | 0.46
+    trafico  |███                     | 0.11
+    arrastre |                        | 0.00
+t=   3.3s  clase=unknown (OOD)  conf=0.53  agg=unknown
+    fondo    |█████████████           | 0.53
+    voces    |█                       | 0.04
+    musica   |█████████               | 0.38
+    trafico  |█                       | 0.06
+    arrastre |                        | 0.00
+t=   3.5s  clase=unknown (OOD)  conf=0.62  agg=unknown
+    fondo    |███████████████         | 0.62
+    voces    |                        | 0.01
+    musica   |██████                  | 0.27
+    trafico  |██                      | 0.10
+    arrastre |                        | 0.00
+t=   3.8s  clase=fondo          conf=0.93  agg=unknown
+    fondo    |██████████████████████  | 0.93
+    voces    |                        | 0.01
+    musica   |                        | 0.00
+    trafico  |█                       | 0.06
+    arrastre |                        | 0.00
+t=   4.0s  clase=fondo          conf=0.96  agg=unknown
+    fondo    |███████████████████████ | 0.96
+    voces    |                        | 0.00
+    musica   |                        | 0.00
+    trafico  |█                       | 0.04
+    arrastre |                        | 0.00
+t=   4.3s  clase=fondo          conf=0.93  agg=unknown
+    fondo    |██████████████████████  | 0.93
+    voces    |                        | 0.01
+    musica   |                        | 0.01
+    trafico  |█                       | 0.05
+    arrastre |                        | 0.00
+t=   4.6s  clase=fondo          conf=0.94  agg=unknown
+    fondo    |███████████████████████ | 0.94
+    voces    |                        | 0.00
+    musica   |                        | 0.00
+    trafico  |█                       | 0.06
+    arrastre |                        | 0.00
+t=   4.8s  clase=fondo          conf=0.94  agg=unknown
+    fondo    |██████████████████████  | 0.94
+    voces    |                        | 0.01
+    musica   |                        | 0.00
+    trafico  |█                       | 0.06
+    arrastre |                        | 0.00
+t=   5.1s  clase=fondo          conf=0.99  agg=fondo
+    fondo    |████████████████████████| 0.99
+    voces    |                        | 0.00
+    musica   |                        | 0.00
+    trafico  |                        | 0.01
+    arrastre |                        | 0.00
+t=   5.3s  clase=fondo          conf=0.96  agg=fondo
+    fondo    |███████████████████████ | 0.96
+    voces    |                        | 0.00
+    musica   |                        | 0.00
+    trafico  |█                       | 0.04
+    arrastre |                        | 0.00
+t=   5.5s  clase=fondo          conf=0.98  agg=fondo
+    fondo    |███████████████████████ | 0.98
+    voces    |                        | 0.00
+    musica   |                        | 0.00
+    trafico  |█                       | 0.02
+    arrastre |                        | 0.00
+t=   5.8s  clase=fondo          conf=0.93  agg=fondo
+    fondo    |██████████████████████  | 0.93
+    voces    |                        | 0.01
+    musica   |                        | 0.01
+    trafico  |█                       | 0.05
+    arrastre |                        | 0.00
+t=   6.0s  clase=fondo          conf=0.94  agg=fondo
+    fondo    |███████████████████████ | 0.94
+    voces    |                        | 0.00
+    musica   |                        | 0.00
+    trafico  |█                       | 0.06
+    arrastre |                        | 0.00
+t=   6.3s  clase=fondo          conf=0.91  agg=fondo
+    fondo    |██████████████████████  | 0.91
+    voces    |                        | 0.00
+    musica   |                        | 0.00
+    trafico  |██                      | 0.09
+    arrastre |                        | 0.00
+t=   6.5s  clase=fondo          conf=0.94  agg=fondo
+    fondo    |███████████████████████ | 0.94
+    voces    |                        | 0.00
+    musica   |                        | 0.00
+    trafico  |█                       | 0.06
+    arrastre |                        | 0.00
+t=   6.8s  clase=fondo          conf=0.94  agg=fondo
+    fondo    |███████████████████████ | 0.94
+    voces    |                        | 0.00
+    musica   |                        | 0.00
+    trafico  |█                       | 0.06
+    arrastre |                        | 0.00
+t=   7.1s  clase=fondo          conf=0.94  agg=fondo
+    fondo    |██████████████████████  | 0.94
+    voces    |                        | 0.01
+    musica   |                        | 0.00
+    trafico  |█                       | 0.06
+    arrastre |                        | 0.00
+t=   7.3s  clase=fondo          conf=0.99  agg=fondo
+    fondo    |████████████████████████| 0.99
+    voces    |                        | 0.00
+    musica   |                        | 0.00
+    trafico  |                        | 0.01
+    arrastre |                        | 0.00
+t=   7.6s  clase=unknown (OOD)  conf=0.74  agg=fondo
+    fondo    |██████████████████      | 0.74
+    voces    |                        | 0.01
+    musica   |█                       | 0.05
+    trafico  |█████                   | 0.20
+    arrastre |                        | 0.00
+t=   7.8s  clase=unknown (OOD)  conf=0.81  agg=unknown
+    fondo    |                        | 0.00
+    voces    |                        | 0.00
+    musica   |███████████████████     | 0.81
+    trafico  |█████                   | 0.19
+    arrastre |                        | 0.00
+t=   8.0s  clase=musica         conf=0.95  agg=unknown
+    fondo    |                        | 0.00
+    voces    |                        | 0.00
+    musica   |███████████████████████ | 0.95
+    trafico  |█                       | 0.05
+    arrastre |                        | 0.00
+t=   8.3s  clase=musica         conf=0.99  agg=unknown
+    fondo    |                        | 0.00
+    voces    |                        | 0.00
+    musica   |████████████████████████| 0.99
+    trafico  |                        | 0.01
+    arrastre |                        | 0.00
+t=   8.5s  clase=musica         conf=1.00  agg=unknown
+    fondo    |                        | 0.00
+    voces    |                        | 0.00
+    musica   |████████████████████████| 1.00
+    trafico  |                        | 0.00
+    arrastre |                        | 0.00
+t=   8.8s  clase=unknown (OOD)  conf=0.81  agg=unknown
+    fondo    |                        | 0.00
+    voces    |                        | 0.00
+    musica   |███████████████████     | 0.81
+    trafico  |█████                   | 0.19
+    arrastre |                        | 0.00
+t=   9.0s  clase=musica         conf=0.87  agg=unknown
+    fondo    |                        | 0.01
+    voces    |                        | 0.00
+    musica   |█████████████████████   | 0.87
+    trafico  |███                     | 0.12
+    arrastre |                        | 0.00
+t=   9.3s  clase=unknown (OOD)  conf=0.73  agg=unknown
+    fondo    |                        | 0.00
+    voces    |                        | 0.00
+    musica   |█████████████████       | 0.73
+    trafico  |███████                 | 0.27
+    arrastre |                        | 0.00
+t=   9.5s  clase=unknown (OOD)  conf=0.50  agg=unknown
+    fondo    |                        | 0.00
+    voces    |                        | 0.00
+    musica   |████████████            | 0.50
+    trafico  |████████████            | 0.50
+    arrastre |                        | 0.00
+t=   9.8s  clase=unknown (OOD)  conf=0.72  agg=unknown
+    fondo    |                        | 0.00
+    voces    |                        | 0.01
+    musica   |█████████████████       | 0.72
+    trafico  |██████                  | 0.27
+    arrastre |                        | 0.00
+t=  10.1s  clase=musica         conf=0.87  agg=unknown
+    fondo    |                        | 0.00
+    voces    |                        | 0.01
+    musica   |█████████████████████   | 0.87
+    trafico  |███                     | 0.12
+    arrastre |                        | 0.00
+t=  10.3s  clase=unknown (OOD)  conf=0.59  agg=unknown
+    fondo    |                        | 0.01
+    voces    |█                       | 0.03
+    musica   |█████████               | 0.37
+    trafico  |██████████████          | 0.59
+    arrastre |                        | 0.00
+t=  10.6s  clase=unknown (OOD)  conf=0.45  agg=unknown
+    fondo    |██████                  | 0.24
+    voces    |█                       | 0.04
+    musica   |███████████             | 0.45
+    trafico  |███████                 | 0.27
+    arrastre |                        | 0.00
+t=  10.8s  clase=unknown (OOD)  conf=0.44  agg=unknown
+    fondo    |██████                  | 0.24
+    voces    |█                       | 0.04
+    musica   |███████                 | 0.28
+    trafico  |███████████             | 0.44
+    arrastre |                        | 0.00
+t=  11.0s  clase=unknown (OOD)  conf=0.81  agg=unknown
+    fondo    |                        | 0.00
+    voces    |                        | 0.00
+    musica   |███████████████████     | 0.81
+    trafico  |████                    | 0.19
+    arrastre |                        | 0.00
+t=  11.3s  clase=musica         conf=0.87  agg=unknown
+    fondo    |                        | 0.00
+    voces    |                        | 0.00
+    musica   |█████████████████████   | 0.87
+    trafico  |███                     | 0.13
+    arrastre |                        | 0.00
+t=  11.5s  clase=musica         conf=0.95  agg=unknown
+    fondo    |                        | 0.00
+    voces    |                        | 0.00
+    musica   |███████████████████████ | 0.95
+    trafico  |█                       | 0.05
+    arrastre |                        | 0.00
+t=  11.8s  clase=unknown (OOD)  conf=0.62  agg=unknown
+    fondo    |                        | 0.00
+    voces    |                        | 0.00
+    musica   |███████████████         | 0.62
+    trafico  |█████████               | 0.38
+    arrastre |                        | 0.00
+t=  12.0s  clase=unknown (OOD)  conf=0.58  agg=unknown
+    fondo    |█████                   | 0.20
+    voces    |                        | 0.00
+    musica   |█████                   | 0.22
+    trafico  |██████████████          | 0.58
+    arrastre |                        | 0.00
+t=  12.3s  clase=unknown (OOD)  conf=0.69  agg=unknown
+    fondo    |█████████████████       | 0.69
+    voces    |                        | 0.01
+    musica   |███                     | 0.12
+    trafico  |████                    | 0.18
+    arrastre |                        | 0.00
+t=  12.6s  clase=unknown (OOD)  conf=0.49  agg=unknown
+    fondo    |████                    | 0.16
+    voces    |█                       | 0.04
+    musica   |███████                 | 0.31
+    trafico  |████████████            | 0.49
+    arrastre |                        | 0.00
+t=  12.8s  clase=unknown (OOD)  conf=0.43  agg=unknown
+    fondo    |█████████               | 0.38
+    voces    |█                       | 0.02
+    musica   |████                    | 0.17
+    trafico  |██████████              | 0.43
+    arrastre |                        | 0.00
+t=  13.1s  clase=unknown (OOD)  conf=0.45  agg=unknown
+    fondo    |██████                  | 0.25
+    voces    |                        | 0.01
+    musica   |███████                 | 0.29
+    trafico  |███████████             | 0.45
+    arrastre |                        | 0.00
+t=  13.3s  clase=musica         conf=0.87  agg=unknown
+    fondo    |                        | 0.01
+    voces    |                        | 0.00
+    musica   |█████████████████████   | 0.87
+    trafico  |███                     | 0.12
+    arrastre |                        | 0.00
+t=  13.5s  clase=unknown (OOD)  conf=0.56  agg=unknown
+    fondo    |███████                 | 0.31
+    voces    |██                      | 0.08
+    musica   |█                       | 0.05
+    trafico  |█████████████           | 0.56
+    arrastre |                        | 0.00
+t=  13.8s  clase=unknown (OOD)  conf=0.57  agg=unknown
+    fondo    |██████████████          | 0.57
+    voces    |█                       | 0.02
+    musica   |                        | 0.00
+    trafico  |██████████              | 0.40
+    arrastre |                        | 0.00
+t=  14.1s  clase=fondo          conf=0.86  agg=unknown
+    fondo    |█████████████████████   | 0.86
+    voces    |                        | 0.00
+    musica   |                        | 0.00
+    trafico  |███                     | 0.14
+    arrastre |                        | 0.00
+t=  14.3s  clase=fondo          conf=0.93  agg=unknown
+    fondo    |██████████████████████  | 0.93
+    voces    |                        | 0.00
+    musica   |                        | 0.01
+    trafico  |█                       | 0.06
+    arrastre |                        | 0.00
+t=  14.6s  clase=unknown (OOD)  conf=0.53  agg=unknown
+    fondo    |███████████             | 0.47
+    voces    |                        | 0.00
+    musica   |                        | 0.00
+    trafico  |█████████████           | 0.53
+    arrastre |                        | 0.00
+t=  14.8s  clase=unknown (OOD)  conf=0.59  agg=unknown
+    fondo    |██████████████          | 0.59
+    voces    |                        | 0.00
+    musica   |                        | 0.00
+    trafico  |██████████              | 0.41
+    arrastre |                        | 0.00
+t=  15.1s  clase=unknown (OOD)  conf=0.79  agg=unknown
+    fondo    |███████████████████     | 0.79
+    voces    |                        | 0.00
+    musica   |                        | 0.00
+    trafico  |█████                   | 0.21
+    arrastre |                        | 0.00
+t=  15.3s  clase=unknown (OOD)  conf=0.79  agg=unknown
+    fondo    |███████████████████     | 0.79
+    voces    |                        | 0.00
+    musica   |                        | 0.00
+    trafico  |█████                   | 0.21
+    arrastre |                        | 0.00
+t=  15.6s  clase=unknown (OOD)  conf=0.69  agg=unknown
+    fondo    |█████████████████       | 0.69
+    voces    |                        | 0.02
+    musica   |                        | 0.00
+    trafico  |███████                 | 0.29
+    arrastre |                        | 0.00
+t=  15.8s  clase=fondo          conf=0.87  agg=unknown
+    fondo    |█████████████████████   | 0.87
+    voces    |                        | 0.02
+    musica   |█                       | 0.05
+    trafico  |█                       | 0.05
+    arrastre |                        | 0.00
+t=  16.0s  clase=unknown (OOD)  conf=0.50  agg=unknown
+    fondo    |██████                  | 0.27
+    voces    |████                    | 0.19
+    musica   |████████████            | 0.50
+    trafico  |█                       | 0.04
+    arrastre |                        | 0.00
+t=  16.3s  clase=voces          conf=0.89  agg=unknown
+    fondo    |                        | 0.01
+    voces    |█████████████████████   | 0.89
+    musica   |█                       | 0.05
+    trafico  |█                       | 0.05
+    arrastre |                        | 0.00
+t=  16.5s  clase=unknown (OOD)  conf=0.62  agg=unknown
+    fondo    |██                      | 0.08
+    voces    |██████                  | 0.24
+    musica   |█                       | 0.06
+    trafico  |███████████████         | 0.62
+    arrastre |                        | 0.00
+t=  16.8s  clase=unknown (OOD)  conf=0.43  agg=unknown
+    fondo    |██                      | 0.09
+    voces    |██████████              | 0.43
+    musica   |█                       | 0.04
+    trafico  |██████████              | 0.43
+    arrastre |                        | 0.00
+t=  17.1s  clase=unknown (OOD)  conf=0.83  agg=unknown
+    fondo    |█                       | 0.03
+    voces    |███                     | 0.12
+    musica   |█                       | 0.03
+    trafico  |████████████████████    | 0.83
+    arrastre |                        | 0.00
+t=  17.3s  clase=unknown (OOD)  conf=0.70  agg=unknown
+    fondo    |█████████████████       | 0.70
+    voces    |██                      | 0.07
+    musica   |█                       | 0.04
+    trafico  |████                    | 0.18
+    arrastre |                        | 0.00
+t=  17.6s  clase=unknown (OOD)  conf=0.81  agg=unknown
+    fondo    |███████████████████     | 0.81
+    voces    |██                      | 0.08
+    musica   |█                       | 0.05
+    trafico  |█                       | 0.05
+    arrastre |                        | 0.00
+t=  17.8s  clase=musica         conf=0.95  agg=unknown
+    fondo    |█                       | 0.03
+    voces    |                        | 0.02
+    musica   |███████████████████████ | 0.95
+    trafico  |                        | 0.00
+    arrastre |                        | 0.00
+t=  18.1s  clase=unknown (OOD)  conf=0.47  agg=unknown
+    fondo    |███████████             | 0.47
+    voces    |███                     | 0.12
+    musica   |█████                   | 0.20
+    trafico  |█████                   | 0.20
+    arrastre |                        | 0.00
+t=  18.3s  clase=unknown (OOD)  conf=0.49  agg=unknown
+    fondo    |███████                 | 0.27
+    voces    |████████████            | 0.49
+    musica   |█                       | 0.05
+    trafico  |█████                   | 0.19
+    arrastre |                        | 0.00
+t=  18.6s  clase=voces          conf=0.96  agg=unknown
+    fondo    |                        | 0.01
+    voces    |███████████████████████ | 0.96
+    musica   |                        | 0.00
+    trafico  |█                       | 0.03
+    arrastre |                        | 0.00
+t=  18.8s  clase=unknown (OOD)  conf=0.44  agg=unknown
+    fondo    |█████████               | 0.39
+    voces    |███████████             | 0.44
+    musica   |██                      | 0.07
+    trafico  |██                      | 0.10
+    arrastre |                        | 0.00
+t=  19.0s  clase=unknown (OOD)  conf=0.34  agg=unknown
+    fondo    |███████                 | 0.31
+    voces    |███                     | 0.13
+    musica   |█████                   | 0.22
+    trafico  |████████                | 0.34
+    arrastre |                        | 0.00
+t=  19.3s  clase=unknown (OOD)  conf=0.67  agg=unknown
+    fondo    |████████████████        | 0.67
+    voces    |█                       | 0.02
+    musica   |                        | 0.02
+    trafico  |███████                 | 0.29
+    arrastre |                        | 0.00
+t=  19.6s  clase=unknown (OOD)  conf=0.57  agg=unknown
+    fondo    |████████                | 0.31
+    voces    |██                      | 0.08
+    musica   |█                       | 0.03
+    trafico  |██████████████          | 0.57
+    arrastre |                        | 0.00
+t=  19.8s  clase=unknown (OOD)  conf=0.67  agg=unknown
+    fondo    |████████████████        | 0.67
+    voces    |                        | 0.02
+    musica   |█                       | 0.03
+    trafico  |███████                 | 0.29
+    arrastre |                        | 0.00
+t=  20.1s  clase=unknown (OOD)  conf=0.79  agg=unknown
+    fondo    |████                    | 0.17
+    voces    |                        | 0.02
+    musica   |█                       | 0.03
+    trafico  |███████████████████     | 0.79
+    arrastre |                        | 0.00
+t=  20.3s  clase=unknown (OOD)  conf=0.79  agg=unknown
+    fondo    |██                      | 0.10
+    voces    |█                       | 0.03
+    musica   |██                      | 0.07
+    trafico  |███████████████████     | 0.79
+    arrastre |                        | 0.00
+t=  20.6s  clase=trafico        conf=0.88  agg=unknown
+    fondo    |██                      | 0.07
+    voces    |                        | 0.02
+    musica   |█                       | 0.03
+    trafico  |█████████████████████   | 0.88
+    arrastre |                        | 0.00
+t=  20.8s  clase=unknown (OOD)  conf=0.80  agg=unknown
+    fondo    |████                    | 0.17
+    voces    |█                       | 0.03
+    musica   |                        | 0.01
+    trafico  |███████████████████     | 0.80
+    arrastre |                        | 0.00
+t=  21.1s  clase=trafico        conf=0.91  agg=unknown
+    fondo    |██                      | 0.07
+    voces    |                        | 0.01
+    musica   |                        | 0.00
+    trafico  |██████████████████████  | 0.91
+    arrastre |                        | 0.00
+t=  21.3s  clase=trafico        conf=0.90  agg=unknown
+    fondo    |██                      | 0.07
+    voces    |                        | 0.02
+    musica   |                        | 0.01
+    trafico  |██████████████████████  | 0.90
+    arrastre |                        | 0.00
+t=  21.5s  clase=unknown (OOD)  conf=0.77  agg=unknown
+    fondo    |████                    | 0.16
+    voces    |█                       | 0.03
+    musica   |█                       | 0.04
+    trafico  |██████████████████      | 0.77
+    arrastre |                        | 0.00
+t=  21.8s  clase=unknown (OOD)  conf=0.61  agg=unknown
+    fondo    |█████                   | 0.21
+    voces    |██                      | 0.09
+    musica   |██                      | 0.09
+    trafico  |███████████████         | 0.61
+    arrastre |                        | 0.00
+t=  22.0s  clase=unknown (OOD)  conf=0.50  agg=unknown
+    fondo    |████                    | 0.17
+    voces    |███████                 | 0.31
+    musica   |                        | 0.01
+    trafico  |████████████            | 0.50
+    arrastre |                        | 0.00
+t=  22.3s  clase=unknown (OOD)  conf=0.62  agg=unknown
+    fondo    |███████████████         | 0.62
+    voces    |██                      | 0.10
+    musica   |                        | 0.01
+    trafico  |██████                  | 0.27
+    arrastre |                        | 0.00
+t=  22.6s  clase=unknown (OOD)  conf=0.81  agg=unknown
+    fondo    |███████████████████     | 0.81
+    voces    |███                     | 0.13
+    musica   |                        | 0.01
+    trafico  |█                       | 0.05
+    arrastre |                        | 0.00
+t=  22.8s  clase=unknown (OOD)  conf=0.78  agg=unknown
+    fondo    |████                    | 0.16
+    voces    |███████████████████     | 0.78
+    musica   |                        | 0.01
+    trafico  |█                       | 0.04
+    arrastre |                        | 0.00
+t=  23.1s  clase=unknown (OOD)  conf=0.75  agg=unknown
+    fondo    |██████████████████      | 0.75
+    voces    |██                      | 0.07
+    musica   |█                       | 0.05
+    trafico  |███                     | 0.12
+    arrastre |                        | 0.00
+t=  23.3s  clase=unknown (OOD)  conf=0.44  agg=unknown
+    fondo    |█████████               | 0.39
+    voces    |███████████             | 0.44
+    musica   |███                     | 0.11
+    trafico  |██                      | 0.06
+    arrastre |                        | 0.00
+t=  23.6s  clase=unknown (OOD)  conf=0.43  agg=unknown
+    fondo    |██████                  | 0.24
+    voces    |██████████              | 0.43
+    musica   |████                    | 0.17
+    trafico  |████                    | 0.16
+    arrastre |                        | 0.00
+t=  23.8s  clase=unknown (OOD)  conf=0.47  agg=unknown
+    fondo    |███████████             | 0.47
+    voces    |██                      | 0.08
+    musica   |███                     | 0.13
+    trafico  |████████                | 0.33
+    arrastre |                        | 0.00
+t=  24.0s  clase=unknown (OOD)  conf=0.69  agg=unknown
+    fondo    |█                       | 0.02
+    voces    |                        | 0.01
+    musica   |██████                  | 0.27
+    trafico  |█████████████████       | 0.69
+    arrastre |                        | 0.00
+t=  24.3s  clase=unknown (OOD)  conf=0.45  agg=unknown
+    fondo    |█                       | 0.06
+    voces    |███████████             | 0.45
+    musica   |█                       | 0.04
+    trafico  |███████████             | 0.45
+    arrastre |                        | 0.00
+t=  24.5s  clase=unknown (OOD)  conf=0.63  agg=unknown
+    fondo    |███                     | 0.13
+    voces    |███████████████         | 0.63
+    musica   |                        | 0.01
+    trafico  |██████                  | 0.24
+    arrastre |                        | 0.00
+t=  24.8s  clase=unknown (OOD)  conf=0.62  agg=unknown
+    fondo    |███████████████         | 0.62
+    voces    |██                      | 0.10
+    musica   |                        | 0.02
+    trafico  |██████                  | 0.26
+    arrastre |                        | 0.00
+t=  25.1s  clase=unknown (OOD)  conf=0.68  agg=unknown
+    fondo    |████████████████        | 0.68
+    voces    |████                    | 0.18
+    musica   |█                       | 0.03
+    trafico  |███                     | 0.11
+    arrastre |                        | 0.00
+t=  25.3s  clase=unknown (OOD)  conf=0.47  agg=unknown
+    fondo    |██████████              | 0.42
+    voces    |█                       | 0.04
+    musica   |██                      | 0.07
+    trafico  |███████████             | 0.47
+    arrastre |                        | 0.00
+t=  25.6s  clase=unknown (OOD)  conf=0.55  agg=unknown
+    fondo    |█████████████           | 0.55
+    voces    |█                       | 0.06
+    musica   |                        | 0.01
+    trafico  |█████████               | 0.38
+    arrastre |                        | 0.00
+t=  25.8s  clase=unknown (OOD)  conf=0.84  agg=unknown
+    fondo    |████████████████████    | 0.84
+    voces    |                        | 0.01
+    musica   |                        | 0.01
+    trafico  |███                     | 0.14
+    arrastre |                        | 0.00
+t=  26.1s  clase=fondo          conf=0.90  agg=unknown
+    fondo    |██████████████████████  | 0.90
+    voces    |                        | 0.01
+    musica   |█                       | 0.03
+    trafico  |█                       | 0.05
+    arrastre |                        | 0.00
+t=  26.3s  clase=fondo          conf=0.93  agg=unknown
+    fondo    |██████████████████████  | 0.93
+    voces    |                        | 0.01
+    musica   |                        | 0.00
+    trafico  |█                       | 0.06
+    arrastre |                        | 0.00
+t=  26.6s  clase=fondo          conf=0.90  agg=unknown
+    fondo    |██████████████████████  | 0.90
+    voces    |                        | 0.01
+    musica   |                        | 0.00
+    trafico  |██                      | 0.09
+    arrastre |                        | 0.00
+t=  26.8s  clase=fondo          conf=0.98  agg=unknown
+    fondo    |███████████████████████ | 0.98
+    voces    |                        | 0.00
+    musica   |                        | 0.00
+    trafico  |█                       | 0.02
+    arrastre |                        | 0.00
+t=  27.0s  clase=unknown (OOD)  conf=0.57  agg=unknown
+    fondo    |██████████████          | 0.57
+    voces    |█                       | 0.02
+    musica   |                        | 0.01
+    trafico  |██████████              | 0.40
+    arrastre |                        | 0.00
+t=  27.3s  clase=unknown (OOD)  conf=0.66  agg=unknown
+    fondo    |████████████████        | 0.66
+    voces    |█                       | 0.04
+    musica   |                        | 0.01
+    trafico  |███████                 | 0.28
+    arrastre |                        | 0.00
+t=  27.6s  clase=unknown (OOD)  conf=0.77  agg=unknown
+    fondo    |███████████████████     | 0.77
+    voces    |                        | 0.01
+    musica   |                        | 0.01
+    trafico  |█████                   | 0.20
+    arrastre |                        | 0.00
+t=  27.8s  clase=fondo          conf=0.90  agg=unknown
+    fondo    |██████████████████████  | 0.90
+    voces    |                        | 0.01
+    musica   |                        | 0.00
+    trafico  |██                      | 0.09
+    arrastre |                        | 0.00
+t=  28.1s  clase=fondo          conf=0.89  agg=unknown
+    fondo    |█████████████████████   | 0.89
+    voces    |                        | 0.01
+    musica   |                        | 0.01
+    trafico  |██                      | 0.09
+    arrastre |                        | 0.00
+t=  28.3s  clase=unknown (OOD)  conf=0.63  agg=unknown
+    fondo    |███████████████         | 0.63
+    voces    |██                      | 0.06
+    musica   |█                       | 0.03
+    trafico  |███████                 | 0.27
+    arrastre |                        | 0.00
+t=  28.6s  clase=unknown (OOD)  conf=0.76  agg=unknown
+    fondo    |██████████████████      | 0.76
+    voces    |█                       | 0.03
+    musica   |                        | 0.01
+    trafico  |█████                   | 0.20
+    arrastre |                        | 0.00
+t=  28.8s  clase=unknown (OOD)  conf=0.76  agg=unknown
+    fondo    |██████████████████      | 0.76
+    voces    |                        | 0.01
+    musica   |█                       | 0.02
+    trafico  |█████                   | 0.20
+    arrastre |                        | 0.00
+t=  29.1s  clase=fondo          conf=0.94  agg=unknown
+    fondo    |███████████████████████ | 0.94
+    voces    |                        | 0.00
+    musica   |                        | 0.00
+    trafico  |█                       | 0.06
+    arrastre |                        | 0.00
+t=  29.3s  clase=fondo          conf=0.99  agg=unknown
+    fondo    |████████████████████████| 0.99
+    voces    |                        | 0.00
+    musica   |                        | 0.00
+    trafico  |                        | 0.01
+    arrastre |                        | 0.00
+t=  29.5s  clase=fondo          conf=0.94  agg=fondo
+    fondo    |██████████████████████  | 0.94
+    voces    |                        | 0.01
+    musica   |                        | 0.00
+    trafico  |█                       | 0.06
+    arrastre |                        | 0.00
+t=  29.8s  clase=fondo          conf=0.89  agg=fondo
+    fondo    |█████████████████████   | 0.89
+    voces    |                        | 0.02
+    musica   |█                       | 0.03
+    trafico  |█                       | 0.05
+    arrastre |                        | 0.00
+t=  30.0s  clase=unknown (OOD)  conf=0.77  agg=unknown
+    fondo    |███████████████████     | 0.77
+    voces    |█                       | 0.05
+    musica   |█                       | 0.05
+    trafico  |███                     | 0.13
+    arrastre |                        | 0.00
+t=  30.3s  clase=fondo          conf=0.89  agg=fondo
+    fondo    |█████████████████████   | 0.89
+    voces    |                        | 0.02
+    musica   |                        | 0.00
+    trafico  |██                      | 0.09
+    arrastre |                        | 0.00
+t=  30.6s  clase=unknown (OOD)  conf=0.68  agg=fondo
+    fondo    |████████████████        | 0.68
+    voces    |                        | 0.02
+    musica   |                        | 0.01
+    trafico  |███████                 | 0.29
+    arrastre |                        | 0.00
+t=  30.8s  clase=unknown (OOD)  conf=0.78  agg=fondo
+    fondo    |███████████████████     | 0.78
+    voces    |███                     | 0.13
+    musica   |█                       | 0.02
+    trafico  |██                      | 0.08
+    arrastre |                        | 0.00
+t=  31.1s  clase=unknown (OOD)  conf=0.76  agg=unknown
+    fondo    |██████████████████      | 0.76
+    voces    |                        | 0.01
+    musica   |█                       | 0.02
+    trafico  |█████                   | 0.20
+    arrastre |                        | 0.00
+t=  31.3s  clase=unknown (OOD)  conf=0.51  agg=unknown
+    fondo    |████████████            | 0.51
+    voces    |█                       | 0.05
+    musica   |█████                   | 0.22
+    trafico  |█████                   | 0.22
+    arrastre |                        | 0.00
+t=  31.6s  clase=unknown (OOD)  conf=0.82  agg=unknown
+    fondo    |████████████████████    | 0.82
+    voces    |                        | 0.01
+    musica   |█                       | 0.03
+    trafico  |███                     | 0.14
+    arrastre |                        | 0.00
+t=  31.8s  clase=unknown (OOD)  conf=0.67  agg=unknown
+    fondo    |████████████████        | 0.67
+    voces    |█                       | 0.04
+    musica   |████                    | 0.18
+    trafico  |███                     | 0.11
+    arrastre |                        | 0.00
+t=  32.0s  clase=unknown (OOD)  conf=0.48  agg=unknown
+    fondo    |████████████            | 0.48
+    voces    |█                       | 0.05
+    musica   |████████                | 0.34
+    trafico  |███                     | 0.13
+    arrastre |                        | 0.00
+t=  32.3s  clase=unknown (OOD)  conf=0.59  agg=unknown
+    fondo    |██████████████          | 0.59
+    voces    |█                       | 0.06
+    musica   |██████                  | 0.26
+    trafico  |██                      | 0.10
+    arrastre |                        | 0.00
+t=  32.5s  clase=unknown (OOD)  conf=0.66  agg=unknown
+    fondo    |█████                   | 0.22
+    voces    |█                       | 0.02
+    musica   |██                      | 0.10
+    trafico  |████████████████        | 0.66
+    arrastre |                        | 0.00
+t=  32.8s  clase=unknown (OOD)  conf=0.74  agg=unknown
+    fondo    |██████████████████      | 0.74
+    voces    |                        | 0.01
+    musica   |█                       | 0.05
+    trafico  |█████                   | 0.20
+    arrastre |                        | 0.00
+t=  33.1s  clase=fondo          conf=0.96  agg=unknown
+    fondo    |███████████████████████ | 0.96
+    voces    |                        | 0.00
+    musica   |                        | 0.00
+    trafico  |█                       | 0.04
+    arrastre |                        | 0.00
+t=  33.3s  clase=fondo          conf=0.96  agg=unknown
+    fondo    |███████████████████████ | 0.96
+    voces    |                        | 0.00
+    musica   |                        | 0.00
+    trafico  |█                       | 0.04
+    arrastre |                        | 0.00
+t=  33.6s  clase=unknown (OOD)  conf=0.69  agg=unknown
+    fondo    |████████████████        | 0.69
+    voces    |                        | 0.01
+    musica   |                        | 0.01
+    trafico  |███████                 | 0.30
+    arrastre |                        | 0.00
+t=  33.8s  clase=unknown (OOD)  conf=0.58  agg=unknown
+    fondo    |██████████████          | 0.58
+    voces    |                        | 0.01
+    musica   |                        | 0.00
+    trafico  |██████████              | 0.41
+    arrastre |                        | 0.00
+t=  34.1s  clase=unknown (OOD)  conf=0.69  agg=unknown
+    fondo    |█████████████████       | 0.69
+    voces    |                        | 0.01
+    musica   |                        | 0.00
+    trafico  |███████                 | 0.29
+    arrastre |                        | 0.00
+=== fin demo: 8 ventanas ===
+=== Quiet Venue M1 — demo en vivo 2026-12-12 13:17:50 ===
+clases: ['fondo', 'voces', 'musica', 'trafico', 'arrastre'] + unknown (OOD thr=0.85) | ventana 0.5 s, hop 0.25 s
+[sensors] micrófono: device=3 (16 kHz nativo)
+=== Quiet Venue M1 — demo en vivo 2026-12-12 13:18:03 ===
+clases: ['fondo', 'voces', 'musica', 'trafico', 'arrastre'] + unknown (OOD thr=0.85) | ventana 0.5 s, hop 0.25 s
+[sensors] micrófono: device=3 (16 kHz nativo)
+=== Quiet Venue M1 — demo en vivo 2026-12-12 13:19:03 ===
+[proc] uid=501 euid=501
+clases: ['fondo', 'voces', 'musica', 'trafico', 'arrastre'] + unknown (OOD thr=0.85) | ventana 0.5 s, hop 0.25 s
+[sensors] micrófono: device=3 (16 kHz nativo)
+[sensors] SMS vía IOKit no disponible: solo 0 reports SMS en 1.5s; último error: IOHIDDeviceGetReport rc=-536870201 (0xe00002c7); en macOS reciente hace falta permiso de Input Monitoring o ejecutar con sudo
+[sensors] usando --vib-source synthetic (ruido gaussiano leve)
+[sensors] vibración: fuente=synthetic [AVISO: SMS no accesible; vibración SINTÉTICA]
+[live] Ctrl-C para terminar. Genera: silencio / habla / música / tráfico / arrastra el MacBook.
+t=   1.1s  clase=unknown (OOD)  conf=0.46  agg=unknown
+    fondo    |██████████              | 0.41
+    voces    |██                      | 0.07
+    musica   |██                      | 0.07
+    trafico  |███████████             | 0.46
+    arrastre |                        | 0.00
+t=   1.1s  clase=unknown (OOD)  conf=0.64  agg=unknown
+    fondo    |███████████████         | 0.64
+    voces    |██                      | 0.07
+    musica   |                        | 0.02
+    trafico  |███████                 | 0.27
+    arrastre |                        | 0.00
+t=   1.1s  clase=unknown (OOD)  conf=0.83  agg=unknown
+    fondo    |████████████████████    | 0.83
+    voces    |                        | 0.02
+    musica   |                        | 0.01
+    trafico  |███                     | 0.14
+    arrastre |                        | 0.00
+t=   1.1s  clase=unknown (OOD)  conf=0.66  agg=unknown
+    fondo    |████████████████        | 0.66
+    voces    |█                       | 0.02
+    musica   |█                       | 0.03
+    trafico  |███████                 | 0.29
+    arrastre |                        | 0.00
+t=   1.1s  clase=unknown (OOD)  conf=0.84  agg=unknown
+    fondo    |████████████████████    | 0.84
+    voces    |                        | 0.01
+    musica   |                        | 0.01
+    trafico  |███                     | 0.14
+    arrastre |                        | 0.00
+t=   1.1s  clase=unknown (OOD)  conf=0.55  agg=unknown
+    fondo    |█████████████           | 0.55
+    voces    |█                       | 0.06
+    musica   |                        | 0.01
+    trafico  |█████████               | 0.38
+    arrastre |                        | 0.00
+t=   1.1s  clase=unknown (OOD)  conf=0.51  agg=unknown
+    fondo    |███████                 | 0.28
+    voces    |████████████            | 0.51
+    musica   |                        | 0.02
+    trafico  |█████                   | 0.20
+    arrastre |                        | 0.00
+t=   1.1s  clase=unknown (OOD)  conf=0.75  agg=unknown
+    fondo    |██████████████████      | 0.75
+    voces    |█                       | 0.04
+    musica   |                        | 0.00
+    trafico  |█████                   | 0.20
+    arrastre |                        | 0.00
+t=   1.1s  clase=unknown (OOD)  conf=0.64  agg=unknown
+    fondo    |███████████████         | 0.64
+    voces    |███████                 | 0.27
+    musica   |                        | 0.02
+    trafico  |██                      | 0.07
+    arrastre |                        | 0.00
+t=   1.1s  clase=unknown (OOD)  conf=0.61  agg=unknown
+    fondo    |███████████████         | 0.61
+    voces    |██████                  | 0.26
+    musica   |█                       | 0.03
+    trafico  |██                      | 0.10
+    arrastre |                        | 0.00
+t=   1.2s  clase=fondo          conf=0.88  agg=unknown
+    fondo    |█████████████████████   | 0.88
+    voces    |█                       | 0.03
+    musica   |█                       | 0.03
+    trafico  |█                       | 0.05
+    arrastre |                        | 0.00
+=== Quiet Venue M1 — demo en vivo 2026-12-12 13:19:07 ===
+[proc] uid=0 euid=0
+clases: ['fondo', 'voces', 'musica', 'trafico', 'arrastre'] + unknown (OOD thr=0.85) | ventana 0.5 s, hop 0.25 s
+t=   1.5s  clase=unknown (OOD)  conf=0.56  agg=unknown
+    fondo    |████                    | 0.19
+    voces    |█                       | 0.05
+    musica   |█████████████           | 0.56
+    trafico  |█████                   | 0.21
+    arrastre |                        | 0.00
+[sensors] micrófono: device=3 (16 kHz nativo)
+t=   1.8s  clase=unknown (OOD)  conf=0.49  agg=unknown
+    fondo    |████                    | 0.17
+    voces    |█                       | 0.03
+    musica   |███████                 | 0.31
+    trafico  |████████████            | 0.49
+    arrastre |                        | 0.00
+t=   2.0s  clase=unknown (OOD)  conf=0.67  agg=unknown
+    fondo    |████████████████        | 0.67
+    voces    |█                       | 0.02
+    musica   |                        | 0.02
+    trafico  |███████                 | 0.29
+    arrastre |                        | 0.00
+t=   2.3s  clase=unknown (OOD)  conf=0.73  agg=unknown
+    fondo    |██████████████████      | 0.73
+    voces    |                        | 0.02
+    musica   |█                       | 0.05
+    trafico  |█████                   | 0.20
+    arrastre |                        | 0.00
+t=   2.5s  clase=unknown (OOD)  conf=0.68  agg=unknown
+    fondo    |████████████████        | 0.68
+    voces    |██                      | 0.07
+    musica   |██                      | 0.07
+    trafico  |████                    | 0.18
+    arrastre |                        | 0.00
+t=   2.8s  clase=unknown (OOD)  conf=0.55  agg=unknown
+    fondo    |█████████████           | 0.55
+    voces    |█                       | 0.06
+    musica   |                        | 0.02
+    trafico  |█████████               | 0.38
+    arrastre |                        | 0.00
+t=   3.0s  clase=unknown (OOD)  conf=0.77  agg=unknown
+    fondo    |██████████████████      | 0.77
+    voces    |                        | 0.02
+    musica   |                        | 0.01
+    trafico  |█████                   | 0.20
+    arrastre |                        | 0.00
+t=   3.3s  clase=unknown (OOD)  conf=0.82  agg=unknown
+    fondo    |████████████████████    | 0.82
+    voces    |                        | 0.01
+    musica   |█                       | 0.03
+    trafico  |███                     | 0.14
+    arrastre |                        | 0.00
+t=   3.5s  clase=unknown (OOD)  conf=0.85  agg=unknown
+    fondo    |████████████████████    | 0.85
+    voces    |                        | 0.01
+    musica   |█                       | 0.05
+    trafico  |██                      | 0.09
+    arrastre |                        | 0.00
+t=   3.7s  clase=unknown (OOD)  conf=0.77  agg=unknown
+    fondo    |██████████████████      | 0.77
+    voces    |                        | 0.02
+    musica   |                        | 0.01
+    trafico  |█████                   | 0.20
+    arrastre |                        | 0.00
+t=   4.0s  clase=unknown (OOD)  conf=0.77  agg=unknown
+    fondo    |███████████████████     | 0.77
+    voces    |                        | 0.01
+    musica   |                        | 0.01
+    trafico  |█████                   | 0.20
+    arrastre |                        | 0.00
+t=   4.2s  clase=unknown (OOD)  conf=0.78  agg=unknown
+    fondo    |███████████████████     | 0.78
+    voces    |                        | 0.01
+    musica   |                        | 0.01
+    trafico  |█████                   | 0.20
+    arrastre |                        | 0.00
+t=   4.5s  clase=unknown (OOD)  conf=0.77  agg=unknown
+    fondo    |██████████████████      | 0.77
+    voces    |                        | 0.02
+    musica   |                        | 0.01
+    trafico  |█████                   | 0.20
+    arrastre |                        | 0.00
+t=   4.8s  clase=unknown (OOD)  conf=0.58  agg=unknown
+    fondo    |██████████████          | 0.58
+    voces    |                        | 0.01
+    musica   |                        | 0.00
+    trafico  |██████████              | 0.41
+    arrastre |                        | 0.00
+t=   5.0s  clase=unknown (OOD)  conf=0.68  agg=unknown
+    fondo    |████████████████        | 0.68
+    voces    |█                       | 0.02
+    musica   |                        | 0.00
+    trafico  |███████                 | 0.29
+    arrastre |                        | 0.00
+t=   5.3s  clase=unknown (OOD)  conf=0.59  agg=unknown
+    fondo    |████████                | 0.32
+    voces    |█                       | 0.03
+    musica   |█                       | 0.06
+    trafico  |██████████████          | 0.59
+    arrastre |                        | 0.00
+t=   5.5s  clase=unknown (OOD)  conf=0.67  agg=unknown
+    fondo    |█████                   | 0.23
+    voces    |█                       | 0.06
+    musica   |█                       | 0.04
+    trafico  |████████████████        | 0.67
+    arrastre |                        | 0.00
+t=   5.8s  clase=unknown (OOD)  conf=0.63  agg=unknown
+    fondo    |███████████████         | 0.63
+    voces    |██                      | 0.06
+    musica   |█                       | 0.03
+    trafico  |███████                 | 0.27
+    arrastre |                        | 0.00
+t=   6.0s  clase=fondo          conf=0.90  agg=unknown
+    fondo    |██████████████████████  | 0.90
+    voces    |                        | 0.02
+    musica   |█                       | 0.02
+    trafico  |█                       | 0.05
+    arrastre |                        | 0.00
+=== fin demo: 8 ventanas ===
+=== Quiet Venue M1 — demo en vivo 2026-12-12 13:19:24 ===
+[proc] uid=0 euid=0
+clases: ['fondo', 'voces', 'musica', 'trafico', 'arrastre'] + unknown (OOD thr=0.85) | ventana 0.5 s, hop 0.25 s
+[sensors] micrófono: device=3 (16 kHz nativo)
+=== Quiet Venue M1 — demo en vivo 2026-12-12 14:03:18 ===
+[proc] uid=501 euid=501
+clases: ['fondo', 'voces', 'musica', 'trafico', 'arrastre'] + unknown (OOD thr=0.85) | ventana 0.5 s, hop 0.25 s
+[sensors] micrófono: device=3 (16 kHz nativo)
+[sensors] SMS vía IOKit no disponible: 0 reports SMS en 4.0s vía callback (Input Monitoring: concedido); GetReport: IOHIDDeviceGetReport rc=-536870201 (0xe00002c7); wake_log=[('sms-service', 'SensorPropertyReportingState', 1, -536870201), ('sms-service', 'SensorPropertyPowerState', 1, -536870201), ('sms-service', 'ReportInterval', 8000, -536870201), ('AppleHIDTransportInterface/Accelerometer', 'SensorPropertyReportingState', 1, -536870206), ('AppleHIDTransportInterface/Accelerometer', 'SensorPropertyPowerState', 1, -536870206), ('AppleHIDTransportInterface/Accelerometer', 'ReportInterval', 8000, -536870206), ('AppleSPUHIDDriver', 'SensorPropertyReportingState', 1, 0), ('AppleSPUHIDDriver', 'SensorPropertyPowerState', 1, 0), ('AppleSPUHIDDriver', 'ReportInterval', 8000, 0), ('AppleSPUHIDDriver', 'SensorPropertyReportingState', 1, 0), ('AppleSPUHIDDriver', 'SensorPropertyPowerState', 1, 0), ('AppleSPUHIDDriver', 'ReportInterval', 8000, 0), ('IOHIDDeviceSetProperty', 'SensorPropertyReportingState', 1, 1), ('IOHIDDeviceSetProperty', 'SensorPropertyPowerState', 1, 1), ('IOHIDDeviceSetProperty', 'ReportInterval', 8000, 1)]
+[sensors] causas típicas: (a) este MacBook no tiene IMU legible (MacBookAir10,1 y 13" M1 no lo llevan; ver README); (b) falta el permiso de Monitorización de entrada (Privacidad y seguridad) siendo un modelo con sensor
+[sensors] usando --vib-source synthetic (ruido gaussiano leve)
+[sensors] vibración: fuente=synthetic [AVISO: SMS no accesible; vibración SINTÉTICA]
+[live] Ctrl-C para terminar. Genera: silencio / habla / música / tráfico / arrastra el MacBook.
+t=   1.2s  clase=unknown (OOD)  conf=0.49  agg=unknown
+    fondo    |███████████             | 0.44
+    voces    |█                       | 0.03
+    musica   |█                       | 0.04
+    trafico  |████████████            | 0.49
+    arrastre |                        | 0.00
+t=   1.2s  clase=unknown (OOD)  conf=0.70  agg=unknown
+    fondo    |█████████████████       | 0.70
+    voces    |██                      | 0.07
+    musica   |███                     | 0.12
+    trafico  |███                     | 0.11
+    arrastre |                        | 0.00
+t=   1.2s  clase=fondo          conf=0.93  agg=unknown
+    fondo    |██████████████████████  | 0.93
+    voces    |                        | 0.01
+    musica   |                        | 0.01
+    trafico  |█                       | 0.06
+    arrastre |                        | 0.00
+t=   1.2s  clase=unknown (OOD)  conf=0.84  agg=unknown
+    fondo    |████████████████████    | 0.84
+    voces    |                        | 0.01
+    musica   |                        | 0.01
+    trafico  |███                     | 0.14
+    arrastre |                        | 0.00
+t=   1.2s  clase=fondo          conf=0.94  agg=unknown
+    fondo    |██████████████████████  | 0.94
+    voces    |                        | 0.01
+    musica   |                        | 0.00
+    trafico  |█                       | 0.06
+    arrastre |                        | 0.00
+t=   1.2s  clase=fondo          conf=0.87  agg=unknown
+    fondo    |█████████████████████   | 0.87
+    voces    |█                       | 0.03
+    musica   |                        | 0.01
+    trafico  |██                      | 0.09
+    arrastre |                        | 0.00
+t=   1.2s  clase=unknown (OOD)  conf=0.38  agg=unknown
+    fondo    |████████                | 0.33
+    voces    |███                     | 0.14
+    musica   |████                    | 0.15
+    trafico  |█████████               | 0.38
+    arrastre |                        | 0.00
+t=   1.2s  clase=unknown (OOD)  conf=0.76  agg=unknown
+    fondo    |██████████████████      | 0.76
+    voces    |█                       | 0.03
+    musica   |██                      | 0.08
+    trafico  |███                     | 0.12
+    arrastre |                        | 0.00
+t=   1.2s  clase=unknown (OOD)  conf=0.67  agg=unknown
+    fondo    |████████████████        | 0.67
+    voces    |█                       | 0.02
+    musica   |                        | 0.02
+    trafico  |███████                 | 0.29
+    arrastre |                        | 0.00
+t=   1.2s  clase=unknown (OOD)  conf=0.67  agg=unknown
+    fondo    |████████████████        | 0.67
+    voces    |█                       | 0.02
+    musica   |                        | 0.02
+    trafico  |███████                 | 0.29
+    arrastre |                        | 0.00
+t=   1.2s  clase=unknown (OOD)  conf=0.43  agg=unknown
+    fondo    |█████████               | 0.38
+    voces    |██████████              | 0.43
+    musica   |█                       | 0.03
+    trafico  |████                    | 0.16
+    arrastre |                        | 0.00
+t=   1.2s  clase=unknown (OOD)  conf=0.32  agg=unknown
+    fondo    |████████                | 0.32
+    voces    |█████                   | 0.23
+    musica   |█████                   | 0.23
+    trafico  |█████                   | 0.23
+    arrastre |                        | 0.00
+t=   1.2s  clase=unknown (OOD)  conf=0.42  agg=unknown
+    fondo    |█████                   | 0.23
+    voces    |██                      | 0.10
+    musica   |██████                  | 0.26
+    trafico  |██████████              | 0.42
+    arrastre |                        | 0.00
+t=   1.2s  clase=unknown (OOD)  conf=0.37  agg=unknown
+    fondo    |█                       | 0.03
+    voces    |█████                   | 0.23
+    musica   |█████████               | 0.37
+    trafico  |█████████               | 0.37
+    arrastre |                        | 0.00
+t=   1.2s  clase=unknown (OOD)  conf=0.63  agg=unknown
+    fondo    |████████                | 0.35
+    voces    |                        | 0.02
+    musica   |                        | 0.01
+    trafico  |███████████████         | 0.63
+    arrastre |                        | 0.00
+t=   1.2s  clase=unknown (OOD)  conf=0.58  agg=unknown
+    fondo    |██████████████          | 0.58
+    voces    |                        | 0.01
+    musica   |                        | 0.01
+    trafico  |██████████              | 0.40
+    arrastre |                        | 0.00
+t=   1.4s  clase=unknown (OOD)  conf=0.62  agg=unknown
+    fondo    |███████████████         | 0.62
+    voces    |█                       | 0.04
+    musica   |██                      | 0.07
+    trafico  |██████                  | 0.27
+    arrastre |                        | 0.00
+t=   1.7s  clase=unknown (OOD)  conf=0.76  agg=unknown
+    fondo    |█                       | 0.06
+    voces    |██                      | 0.07
+    musica   |███                     | 0.11
+    trafico  |██████████████████      | 0.76
+    arrastre |                        | 0.00
+t=   1.9s  clase=unknown (OOD)  conf=0.82  agg=unknown
+    fondo    |                        | 0.01
+    voces    |███                     | 0.12
+    musica   |█                       | 0.04
+    trafico  |████████████████████    | 0.82
+    arrastre |                        | 0.00
+t=   2.2s  clase=voces          conf=0.97  agg=unknown
+    fondo    |                        | 0.00
+    voces    |███████████████████████ | 0.97
+    musica   |                        | 0.01
+    trafico  |                        | 0.02
+    arrastre |                        | 0.00
+t=   2.4s  clase=unknown (OOD)  conf=0.46  agg=unknown
+    fondo    |████                    | 0.15
+    voces    |███████████             | 0.46
+    musica   |███                     | 0.11
+    trafico  |███████                 | 0.28
+    arrastre |                        | 0.00
+t=   2.6s  clase=unknown (OOD)  conf=0.80  agg=unknown
+    fondo    |███████████████████     | 0.80
+    voces    |█                       | 0.03
+    musica   |██                      | 0.08
+    trafico  |██                      | 0.08
+    arrastre |                        | 0.00
+t=   2.9s  clase=fondo          conf=0.87  agg=unknown
+    fondo    |█████████████████████   | 0.87
+    voces    |                        | 0.02
+    musica   |█                       | 0.02
+    trafico  |██                      | 0.09
+    arrastre |                        | 0.00
+t=   3.1s  clase=unknown (OOD)  conf=0.45  agg=unknown
+    fondo    |███████████             | 0.45
+    voces    |█                       | 0.03
+    musica   |█████                   | 0.20
+    trafico  |████████                | 0.32
+    arrastre |                        | 0.00
+t=   3.4s  clase=unknown (OOD)  conf=0.66  agg=unknown
+    fondo    |█████                   | 0.22
+    voces    |█                       | 0.06
+    musica   |█                       | 0.06
+    trafico  |████████████████        | 0.66
+    arrastre |                        | 0.00
+t=   3.6s  clase=unknown (OOD)  conf=0.53  agg=unknown
+    fondo    |███████████             | 0.47
+    voces    |                        | 0.01
+    musica   |                        | 0.00
+    trafico  |█████████████           | 0.53
+    arrastre |                        | 0.00
+t=   3.9s  clase=unknown (OOD)  conf=0.63  agg=unknown
+    fondo    |████████                | 0.34
+    voces    |                        | 0.00
+    musica   |█                       | 0.02
+    trafico  |███████████████         | 0.63
+    arrastre |                        | 0.00
+t=   4.2s  clase=unknown (OOD)  conf=0.62  agg=unknown
+    fondo    |████████                | 0.34
+    voces    |                        | 0.01
+    musica   |█                       | 0.02
+    trafico  |███████████████         | 0.62
+    arrastre |                        | 0.00
+t=   4.4s  clase=unknown (OOD)  conf=0.66  agg=unknown
+    fondo    |███                     | 0.14
+    voces    |█                       | 0.04
+    musica   |████                    | 0.16
+    trafico  |████████████████        | 0.66
+    arrastre |                        | 0.00
+t=   4.7s  clase=unknown (OOD)  conf=0.52  agg=unknown
+    fondo    |███████                 | 0.28
+    voces    |██                      | 0.07
+    musica   |███                     | 0.12
+    trafico  |████████████            | 0.52
+    arrastre |                        | 0.00
+t=   4.9s  clase=unknown (OOD)  conf=0.51  agg=unknown
+    fondo    |████████████            | 0.51
+    voces    |███                     | 0.13
+    musica   |                        | 0.01
+    trafico  |████████                | 0.35
+    arrastre |                        | 0.00
+t=   5.1s  clase=unknown (OOD)  conf=0.48  agg=unknown
+    fondo    |██████                  | 0.26
+    voces    |████                    | 0.19
+    musica   |██                      | 0.07
+    trafico  |████████████            | 0.48
+    arrastre |                        | 0.00
+t=   5.4s  clase=unknown (OOD)  conf=0.51  agg=unknown
+    fondo    |█                       | 0.04
+    voces    |████████████            | 0.51
+    musica   |███                     | 0.13
+    trafico  |████████                | 0.32
+    arrastre |                        | 0.00
+t=   5.6s  clase=unknown (OOD)  conf=0.52  agg=unknown
+    fondo    |███████                 | 0.28
+    voces    |██                      | 0.07
+    musica   |███                     | 0.12
+    trafico  |████████████            | 0.52
+    arrastre |                        | 0.00
+t=   5.9s  clase=unknown (OOD)  conf=0.52  agg=unknown
+    fondo    |███████████             | 0.46
+    voces    |                        | 0.02
+    musica   |                        | 0.01
+    trafico  |████████████            | 0.52
+    arrastre |                        | 0.00
+t=   6.1s  clase=unknown (OOD)  conf=0.77  agg=unknown
+    fondo    |███████████████████     | 0.77
+    voces    |                        | 0.01
+    musica   |                        | 0.01
+    trafico  |█████                   | 0.20
+    arrastre |                        | 0.00
+t=   6.4s  clase=unknown (OOD)  conf=0.63  agg=unknown
+    fondo    |████████                | 0.35
+    voces    |                        | 0.01
+    musica   |                        | 0.01
+    trafico  |███████████████         | 0.63
+    arrastre |                        | 0.00
+t=   6.6s  clase=unknown (OOD)  conf=0.53  agg=unknown
+    fondo    |█████████████           | 0.53
+    voces    |██                      | 0.09
+    musica   |                        | 0.02
+    trafico  |█████████               | 0.37
+    arrastre |                        | 0.00
+t=   6.9s  clase=unknown (OOD)  conf=0.82  agg=unknown
+    fondo    |████████████████████    | 0.82
+    voces    |█                       | 0.05
+    musica   |                        | 0.00
+    trafico  |███                     | 0.13
+    arrastre |                        | 0.00
+t=   7.2s  clase=unknown (OOD)  conf=0.78  agg=unknown
+    fondo    |███████████████████     | 0.78
+    voces    |                        | 0.02
+    musica   |                        | 0.00
+    trafico  |█████                   | 0.20
+    arrastre |                        | 0.00
+t=   7.4s  clase=unknown (OOD)  conf=0.67  agg=unknown
+    fondo    |████████████████        | 0.67
+    voces    |                        | 0.02
+    musica   |                        | 0.02
+    trafico  |███████                 | 0.29
+    arrastre |                        | 0.00
+t=   7.7s  clase=unknown (OOD)  conf=0.85  agg=unknown
+    fondo    |████████████████████    | 0.85
+    voces    |                        | 0.01
+    musica   |                        | 0.00
+    trafico  |███                     | 0.14
+    arrastre |                        | 0.00
+t=   7.9s  clase=unknown (OOD)  conf=0.85  agg=unknown
+    fondo    |████████████████████    | 0.85
+    voces    |                        | 0.01
+    musica   |                        | 0.00
+    trafico  |███                     | 0.14
+    arrastre |                        | 0.00
+t=   8.1s  clase=unknown (OOD)  conf=0.69  agg=unknown
+    fondo    |█████████████████       | 0.69
+    voces    |                        | 0.02
+    musica   |                        | 0.00
+    trafico  |███████                 | 0.29
+    arrastre |                        | 0.00
+t=   8.4s  clase=unknown (OOD)  conf=0.67  agg=unknown
+    fondo    |████████████████        | 0.67
+    voces    |████                    | 0.18
+    musica   |█                       | 0.04
+    trafico  |███                     | 0.11
+    arrastre |                        | 0.00
+t=   8.6s  clase=unknown (OOD)  conf=0.38  agg=unknown
+    fondo    |█████████               | 0.38
+    voces    |██████                  | 0.26
+    musica   |██                      | 0.10
+    trafico  |██████                  | 0.26
+    arrastre |                        | 0.00
+t=   8.9s  clase=unknown (OOD)  conf=0.53  agg=unknown
+    fondo    |███████                 | 0.29
+    voces    |███                     | 0.12
+    musica   |█                       | 0.05
+    trafico  |█████████████           | 0.53
+    arrastre |                        | 0.00
+t=   9.1s  clase=unknown (OOD)  conf=0.60  agg=unknown
+    fondo    |██████████████          | 0.60
+    voces    |██████                  | 0.26
+    musica   |█                       | 0.04
+    trafico  |██                      | 0.10
+    arrastre |                        | 0.00
+t=   9.4s  clase=unknown (OOD)  conf=0.54  agg=unknown
+    fondo    |███████                 | 0.30
+    voces    |██                      | 0.08
+    musica   |██                      | 0.08
+    trafico  |█████████████           | 0.54
+    arrastre |                        | 0.00
+t=   9.7s  clase=unknown (OOD)  conf=0.59  agg=unknown
+    fondo    |████████                | 0.32
+    voces    |█                       | 0.05
+    musica   |█                       | 0.03
+    trafico  |██████████████          | 0.59
+    arrastre |                        | 0.00
+t=   9.9s  clase=unknown (OOD)  conf=0.47  agg=unknown
+    fondo    |██████████              | 0.42
+    voces    |██                      | 0.07
+    musica   |█                       | 0.04
+    trafico  |███████████             | 0.47
+    arrastre |                        | 0.00
+t=  10.2s  clase=unknown (OOD)  conf=0.49  agg=unknown
+    fondo    |███████████             | 0.44
+    voces    |█                       | 0.04
+    musica   |█                       | 0.03
+    trafico  |████████████            | 0.49
+    arrastre |                        | 0.00
+t=  10.4s  clase=unknown (OOD)  conf=0.84  agg=unknown
+    fondo    |████████████████████    | 0.84
+    voces    |                        | 0.01
+    musica   |                        | 0.01
+    trafico  |███                     | 0.14
+    arrastre |                        | 0.00
+t=  10.6s  clase=unknown (OOD)  conf=0.83  agg=unknown
+    fondo    |████████████████████    | 0.83
+    voces    |                        | 0.02
+    musica   |                        | 0.01
+    trafico  |███                     | 0.14
+    arrastre |                        | 0.00
+t=  10.9s  clase=unknown (OOD)  conf=0.79  agg=unknown
+    fondo    |███████████████████     | 0.79
+    voces    |                        | 0.00
+    musica   |                        | 0.00
+    trafico  |█████                   | 0.21
+    arrastre |                        | 0.00
+t=  11.1s  clase=fondo          conf=0.85  agg=unknown
+    fondo    |████████████████████    | 0.85
+    voces    |                        | 0.01
+    musica   |                        | 0.00
+    trafico  |███                     | 0.14
+    arrastre |                        | 0.00
+t=  11.4s  clase=unknown (OOD)  conf=0.82  agg=unknown
+    fondo    |████████████████████    | 0.82
+    voces    |                        | 0.01
+    musica   |█                       | 0.03
+    trafico  |███                     | 0.14
+    arrastre |                        | 0.00
+t=  11.6s  clase=unknown (OOD)  conf=0.48  agg=unknown
+    fondo    |██████████              | 0.43
+    voces    |█                       | 0.03
+    musica   |██                      | 0.07
+    trafico  |████████████            | 0.48
+    arrastre |                        | 0.00
+t=  11.9s  clase=unknown (OOD)  conf=0.59  agg=unknown
+    fondo    |██████████████          | 0.59
+    voces    |██                      | 0.10
+    musica   |██████                  | 0.26
+    trafico  |█                       | 0.06
+    arrastre |                        | 0.00
+t=  12.2s  clase=voces          conf=0.98  agg=unknown
+    fondo    |                        | 0.00
+    voces    |███████████████████████ | 0.98
+    musica   |                        | 0.00
+    trafico  |                        | 0.02
+    arrastre |                        | 0.00
+t=  12.4s  clase=voces          conf=1.00  agg=unknown
+    fondo    |                        | 0.00
+    voces    |████████████████████████| 1.00
+    musica   |                        | 0.00
+    trafico  |                        | 0.00
+    arrastre |                        | 0.00
+t=  12.7s  clase=voces          conf=0.99  agg=unknown
+    fondo    |                        | 0.00
+    voces    |████████████████████████| 0.99
+    musica   |                        | 0.01
+    trafico  |                        | 0.00
+    arrastre |                        | 0.00
+t=  12.9s  clase=voces          conf=0.88  agg=unknown
+    fondo    |██                      | 0.07
+    voces    |█████████████████████   | 0.88
+    musica   |█                       | 0.03
+    trafico  |                        | 0.01
+    arrastre |                        | 0.00
+t=  13.1s  clase=unknown (OOD)  conf=0.78  agg=unknown
+    fondo    |██                      | 0.06
+    voces    |███████████████████     | 0.78
+    musica   |███                     | 0.12
+    trafico  |█                       | 0.04
+    arrastre |                        | 0.00
+t=  13.4s  clase=unknown (OOD)  conf=0.84  agg=unknown
+    fondo    |                        | 0.02
+    voces    |████████████████████    | 0.84
+    musica   |███                     | 0.12
+    trafico  |                        | 0.02
+    arrastre |                        | 0.00
+t=  13.6s  clase=voces          conf=0.99  agg=unknown
+    fondo    |                        | 0.00
+    voces    |████████████████████████| 0.99
+    musica   |                        | 0.01
+    trafico  |                        | 0.00
+    arrastre |                        | 0.00
+t=  13.9s  clase=voces          conf=0.91  agg=voces
+    fondo    |█                       | 0.05
+    voces    |██████████████████████  | 0.91
+    musica   |█                       | 0.03
+    trafico  |                        | 0.01
+    arrastre |                        | 0.00
+t=  14.1s  clase=unknown (OOD)  conf=0.81  agg=voces
+    fondo    |██                      | 0.10
+    voces    |████████████████████    | 0.81
+    musica   |██                      | 0.07
+    trafico  |                        | 0.01
+    arrastre |                        | 0.00
+t=  14.4s  clase=unknown (OOD)  conf=0.79  agg=unknown
+    fondo    |███████████████████     | 0.79
+    voces    |█                       | 0.05
+    musica   |█                       | 0.03
+    trafico  |███                     | 0.13
+    arrastre |                        | 0.00
+t=  14.6s  clase=fondo          conf=0.90  agg=unknown
+    fondo    |██████████████████████  | 0.90
+    voces    |                        | 0.01
+    musica   |                        | 0.00
+    trafico  |██                      | 0.09
+    arrastre |                        | 0.00
+t=  14.9s  clase=unknown (OOD)  conf=0.52  agg=unknown
+    fondo    |█████████████           | 0.52
+    voces    |██                      | 0.08
+    musica   |█                       | 0.04
+    trafico  |█████████               | 0.36
+    arrastre |                        | 0.00
+t=  15.2s  clase=unknown (OOD)  conf=0.54  agg=unknown
+    fondo    |█████████████           | 0.54
+    voces    |█                       | 0.06
+    musica   |█                       | 0.04
+    trafico  |█████████               | 0.37
+    arrastre |                        | 0.00
+t=  15.4s  clase=unknown (OOD)  conf=0.74  agg=unknown
+    fondo    |██████                  | 0.25
+    voces    |                        | 0.00
+    musica   |                        | 0.00
+    trafico  |██████████████████      | 0.74
+    arrastre |                        | 0.00
+t=  15.7s  clase=unknown (OOD)  conf=0.67  agg=unknown
+    fondo    |████████████████        | 0.67
+    voces    |█                       | 0.04
+    musica   |                        | 0.00
+    trafico  |███████                 | 0.29
+    arrastre |                        | 0.00
+t=  15.9s  clase=unknown (OOD)  conf=0.55  agg=unknown
+    fondo    |█████████████           | 0.55
+    voces    |█                       | 0.06
+    musica   |                        | 0.02
+    trafico  |█████████               | 0.38
+    arrastre |                        | 0.00
+t=  16.1s  clase=fondo          conf=0.86  agg=unknown
+    fondo    |█████████████████████   | 0.86
+    voces    |█                       | 0.05
+    musica   |                        | 0.00
+    trafico  |██                      | 0.09
+    arrastre |                        | 0.00
+t=  16.4s  clase=unknown (OOD)  conf=0.77  agg=unknown
+    fondo    |██████████████████      | 0.77
+    voces    |                        | 0.02
+    musica   |                        | 0.01
+    trafico  |█████                   | 0.20
+    arrastre |                        | 0.00
+t=  16.6s  clase=unknown (OOD)  conf=0.58  agg=unknown
+    fondo    |██████████████          | 0.58
+    voces    |████                    | 0.15
+    musica   |                        | 0.02
+    trafico  |██████                  | 0.25
+    arrastre |                        | 0.00
+t=  16.9s  clase=fondo          conf=0.94  agg=unknown
+    fondo    |███████████████████████ | 0.94
+    voces    |                        | 0.01
+    musica   |                        | 0.01
+    trafico  |█                       | 0.03
+    arrastre |                        | 0.00
+t=  17.1s  clase=unknown (OOD)  conf=0.73  agg=unknown
+    fondo    |██████████████████      | 0.73
+    voces    |██                      | 0.07
+    musica   |██                      | 0.07
+    trafico  |███                     | 0.12
+    arrastre |                        | 0.00
+t=  17.4s  clase=unknown (OOD)  conf=0.60  agg=unknown
+    fondo    |██████████████          | 0.60
+    voces    |█                       | 0.04
+    musica   |██                      | 0.10
+    trafico  |██████                  | 0.26
+    arrastre |                        | 0.00
+t=  17.7s  clase=unknown (OOD)  conf=0.39  agg=unknown
+    fondo    |████████                | 0.34
+    voces    |█                       | 0.04
+    musica   |█████████               | 0.39
+    trafico  |██████                  | 0.24
+    arrastre |                        | 0.00
+t=  17.9s  clase=unknown (OOD)  conf=0.38  agg=unknown
+    fondo    |█████████               | 0.38
+    voces    |██                      | 0.10
+    musica   |██████                  | 0.26
+    trafico  |██████                  | 0.26
+    arrastre |                        | 0.00
+t=  18.2s  clase=unknown (OOD)  conf=0.45  agg=unknown
+    fondo    |███████████             | 0.45
+    voces    |███                     | 0.12
+    musica   |████████                | 0.32
+    trafico  |███                     | 0.12
+    arrastre |                        | 0.00
+t=  18.4s  clase=unknown (OOD)  conf=0.67  agg=unknown
+    fondo    |███                     | 0.14
+    voces    |████████████████        | 0.67
+    musica   |██                      | 0.10
+    trafico  |██                      | 0.10
+    arrastre |                        | 0.00
+t=  18.6s  clase=unknown (OOD)  conf=0.37  agg=unknown
+    fondo    |████████                | 0.33
+    voces    |█                       | 0.06
+    musica   |██████                  | 0.24
+    trafico  |█████████               | 0.37
+    arrastre |                        | 0.00
+t=  18.9s  clase=unknown (OOD)  conf=0.50  agg=unknown
+    fondo    |███████                 | 0.28
+    voces    |█                       | 0.03
+    musica   |█████                   | 0.19
+    trafico  |████████████            | 0.50
+    arrastre |                        | 0.00
+t=  19.1s  clase=unknown (OOD)  conf=0.39  agg=unknown
+    fondo    |█████                   | 0.21
+    voces    |                        | 0.01
+    musica   |█████████               | 0.39
+    trafico  |█████████               | 0.38
+    arrastre |                        | 0.00
+t=  19.4s  clase=unknown (OOD)  conf=0.47  agg=unknown
+    fondo    |███████████             | 0.47
+    voces    |█████                   | 0.20
+    musica   |███                     | 0.13
+    trafico  |█████                   | 0.20
+    arrastre |                        | 0.00
+t=  19.6s  clase=unknown (OOD)  conf=0.45  agg=unknown
+    fondo    |██████████              | 0.40
+    voces    |███████████             | 0.45
+    musica   |███                     | 0.11
+    trafico  |█                       | 0.04
+    arrastre |                        | 0.00
+t=  19.9s  clase=unknown (OOD)  conf=0.50  agg=unknown
+    fondo    |████████████            | 0.50
+    voces    |██                      | 0.08
+    musica   |█████████               | 0.36
+    trafico  |█                       | 0.05
+    arrastre |                        | 0.00
+t=  20.2s  clase=unknown (OOD)  conf=0.61  agg=unknown
+    fondo    |███████████████         | 0.61
+    voces    |█                       | 0.06
+    musica   |██████                  | 0.27
+    trafico  |█                       | 0.06
+    arrastre |                        | 0.00
+t=  20.4s  clase=unknown (OOD)  conf=0.44  agg=unknown
+    fondo    |██████                  | 0.24
+    voces    |████                    | 0.16
+    musica   |██████████              | 0.44
+    trafico  |████                    | 0.16
+    arrastre |                        | 0.00
+t=  20.7s  clase=unknown (OOD)  conf=0.43  agg=unknown
+    fondo    |███                     | 0.14
+    voces    |██████████              | 0.43
+    musica   |████                    | 0.16
+    trafico  |██████                  | 0.26
+    arrastre |                        | 0.00
+t=  20.9s  clase=unknown (OOD)  conf=0.45  agg=unknown
+    fondo    |███████████             | 0.45
+    voces    |███████                 | 0.31
+    musica   |███                     | 0.12
+    trafico  |███                     | 0.12
+    arrastre |                        | 0.00
+t=  21.1s  clase=unknown (OOD)  conf=0.73  agg=unknown
+    fondo    |██████████████████      | 0.73
+    voces    |███                     | 0.12
+    musica   |██                      | 0.07
+    trafico  |██                      | 0.07
+    arrastre |                        | 0.00
+t=  21.4s  clase=unknown (OOD)  conf=0.50  agg=unknown
+    fondo    |███                     | 0.11
+    voces    |██                      | 0.08
+    musica   |████████                | 0.32
+    trafico  |████████████            | 0.50
+    arrastre |                        | 0.00
+t=  21.6s  clase=unknown (OOD)  conf=0.39  agg=unknown
+    fondo    |█████                   | 0.22
+    voces    |████                    | 0.15
+    musica   |██████                  | 0.24
+    trafico  |█████████               | 0.39
+    arrastre |                        | 0.00
+t=  21.9s  clase=unknown (OOD)  conf=0.55  agg=unknown
+    fondo    |█████████████           | 0.55
+    voces    |█                       | 0.04
+    musica   |█████████               | 0.39
+    trafico  |                        | 0.02
+    arrastre |                        | 0.00
+t=  22.1s  clase=unknown (OOD)  conf=0.39  agg=unknown
+    fondo    |█████████               | 0.39
+    voces    |████                    | 0.17
+    musica   |████                    | 0.17
+    trafico  |██████                  | 0.27
+    arrastre |                        | 0.00
+t=  22.4s  clase=unknown (OOD)  conf=0.47  agg=unknown
+    fondo    |███████████             | 0.47
+    voces    |████████                | 0.32
+    musica   |                        | 0.01
+    trafico  |█████                   | 0.20
+    arrastre |                        | 0.00
+t=  22.6s  clase=unknown (OOD)  conf=0.70  agg=unknown
+    fondo    |██████                  | 0.24
+    voces    |█████████████████       | 0.70
+    musica   |█                       | 0.02
+    trafico  |█                       | 0.04
+    arrastre |                        | 0.00
+t=  22.9s  clase=unknown (OOD)  conf=0.65  agg=unknown
+    fondo    |████████████████        | 0.65
+    voces    |███████                 | 0.28
+    musica   |█                       | 0.03
+    trafico  |█                       | 0.04
+    arrastre |                        | 0.00
+t=  23.2s  clase=unknown (OOD)  conf=0.85  agg=unknown
+    fondo    |████████████████████    | 0.85
+    voces    |██                      | 0.09
+    musica   |█                       | 0.03
+    trafico  |█                       | 0.03
+    arrastre |                        | 0.00
+t=  23.4s  clase=unknown (OOD)  conf=0.65  agg=unknown
+    fondo    |███                     | 0.14
+    voces    |████████████████        | 0.65
+    musica   |██                      | 0.06
+    trafico  |████                    | 0.15
+    arrastre |                        | 0.00
+t=  23.7s  clase=unknown (OOD)  conf=0.62  agg=unknown
+    fondo    |                        | 0.01
+    voces    |██████                  | 0.23
+    musica   |███████████████         | 0.62
+    trafico  |███                     | 0.14
+    arrastre |                        | 0.00
+t=  23.9s  clase=unknown (OOD)  conf=0.42  agg=unknown
+    fondo    |███                     | 0.14
+    voces    |█                       | 0.04
+    musica   |██████████              | 0.42
+    trafico  |██████████              | 0.41
+    arrastre |                        | 0.00
+t=  24.1s  clase=unknown (OOD)  conf=0.60  agg=unknown
+    fondo    |████████                | 0.33
+    voces    |██████████████          | 0.60
+    musica   |█                       | 0.02
+    trafico  |█                       | 0.05
+    arrastre |                        | 0.00
+t=  24.4s  clase=unknown (OOD)  conf=0.41  agg=unknown
+    fondo    |█████████               | 0.37
+    voces    |██████████              | 0.41
+    musica   |█                       | 0.06
+    trafico  |████                    | 0.16
+    arrastre |                        | 0.00
+t=  24.6s  clase=unknown (OOD)  conf=0.47  agg=unknown
+    fondo    |██████████              | 0.42
+    voces    |██                      | 0.07
+    musica   |█                       | 0.04
+    trafico  |███████████             | 0.47
+    arrastre |                        | 0.00
+t=  24.9s  clase=unknown (OOD)  conf=0.85  agg=unknown
+    fondo    |████████████████████    | 0.85
+    voces    |                        | 0.01
+    musica   |                        | 0.00
+    trafico  |███                     | 0.14
+    arrastre |                        | 0.00
+t=  25.1s  clase=fondo          conf=0.86  agg=unknown
+    fondo    |█████████████████████   | 0.86
+    voces    |                        | 0.00
+    musica   |                        | 0.00
+    trafico  |███                     | 0.14
+    arrastre |                        | 0.00
+t=  25.4s  clase=fondo          conf=0.89  agg=unknown
+    fondo    |█████████████████████   | 0.89
+    voces    |                        | 0.01
+    musica   |                        | 0.01
+    trafico  |██                      | 0.09
+    arrastre |                        | 0.00
+t=  25.7s  clase=unknown (OOD)  conf=0.57  agg=unknown
+    fondo    |██████████████          | 0.57
+    voces    |████                    | 0.15
+    musica   |█                       | 0.04
+    trafico  |██████                  | 0.24
+    arrastre |                        | 0.00
+t=  25.9s  clase=unknown (OOD)  conf=0.46  agg=unknown
+    fondo    |██████████              | 0.41
+    voces    |██                      | 0.07
+    musica   |██                      | 0.07
+    trafico  |███████████             | 0.46
+    arrastre |                        | 0.00
+t=  26.2s  clase=fondo          conf=0.90  agg=unknown
+    fondo    |██████████████████████  | 0.90
+    voces    |                        | 0.01
+    musica   |                        | 0.00
+    trafico  |██                      | 0.09
+    arrastre |                        | 0.00
+t=  26.4s  clase=fondo          conf=0.88  agg=unknown
+    fondo    |█████████████████████   | 0.88
+    voces    |█                       | 0.05
+    musica   |                        | 0.01
+    trafico  |█                       | 0.05
+    arrastre |                        | 0.00
+t=  26.6s  clase=unknown (OOD)  conf=0.85  agg=unknown
+    fondo    |████████████████████    | 0.85
+    voces    |█                       | 0.03
+    musica   |█                       | 0.03
+    trafico  |██                      | 0.09
+    arrastre |                        | 0.00
+t=  26.9s  clase=unknown (OOD)  conf=0.42  agg=unknown
+    fondo    |█████████               | 0.38
+    voces    |█                       | 0.04
+    musica   |████                    | 0.16
+    trafico  |██████████              | 0.42
+    arrastre |                        | 0.00
+t=  27.1s  clase=unknown (OOD)  conf=0.46  agg=unknown
+    fondo    |██████                  | 0.25
+    voces    |████                    | 0.18
+    musica   |███                     | 0.11
+    trafico  |███████████             | 0.46
+    arrastre |                        | 0.00
+
+[live] interrumpido por el usuario
+=== fin demo: 8 ventanas ===
+=== Quiet Venue M1 — demo en vivo 2026-12-12 14:14:35 ===
+[proc] uid=501 euid=501
+clases: ['fondo', 'voces', 'musica', 'trafico', 'arrastre'] + unknown (OOD thr=0.85) | ventana 0.5 s, hop 0.25 s
+[sensors] micrófono: device=1 (16 kHz nativo)
+[sensors] SMS vía IOKit no disponible: 0 reports SMS en 4.0s vía callback (Input Monitoring: concedido); GetReport: IOHIDDeviceGetReport rc=-536870201 (0xe00002c7); wake_log=[('sms-service', 'SensorPropertyReportingState', 1, -536870201), ('sms-service', 'SensorPropertyPowerState', 1, -536870201), ('sms-service', 'ReportInterval', 8000, -536870201), ('AppleHIDTransportInterface/Accelerometer', 'SensorPropertyReportingState', 1, -536870206), ('AppleHIDTransportInterface/Accelerometer', 'SensorPropertyPowerState', 1, -536870206), ('AppleHIDTransportInterface/Accelerometer', 'ReportInterval', 8000, -536870206), ('AppleSPUHIDDriver', 'SensorPropertyReportingState', 1, 0), ('AppleSPUHIDDriver', 'SensorPropertyPowerState', 1, 0), ('AppleSPUHIDDriver', 'ReportInterval', 8000, 0), ('AppleSPUHIDDriver', 'SensorPropertyReportingState', 1, 0), ('AppleSPUHIDDriver', 'SensorPropertyPowerState', 1, 0), ('AppleSPUHIDDriver', 'ReportInterval', 8000, 0), ('IOHIDDeviceSetProperty', 'SensorPropertyReportingState', 1, 1), ('IOHIDDeviceSetProperty', 'SensorPropertyPowerState', 1, 1), ('IOHIDDeviceSetProperty', 'ReportInterval', 8000, 1)]
+[sensors] causas típicas: (a) este MacBook no tiene IMU legible (MacBookAir10,1 y 13" M1 no lo llevan; ver README); (b) falta el permiso de Monitorización de entrada (Privacidad y seguridad) siendo un modelo con sensor
+[sensors] usando --vib-source synthetic (ruido gaussiano leve)
+[sensors] vibración: fuente=synthetic [AVISO: SMS no accesible; vibración SINTÉTICA]
+[live] Ctrl-C para terminar. Genera: silencio / habla / música / tráfico / arrastra el MacBook.
+t=   0.7s  clase=unknown (OOD)  conf=0.65  agg=unknown
+    fondo    |████████████████        | 0.65
+    voces    |███                     | 0.11
+    musica   |██                      | 0.07
+    trafico  |████                    | 0.17
+    arrastre |                        | 0.00
+t=   0.7s  clase=unknown (OOD)  conf=0.69  agg=unknown
+    fondo    |██████                  | 0.23
+    voces    |█████████████████       | 0.69
+    musica   |█                       | 0.04
+    trafico  |█                       | 0.04
+    arrastre |                        | 0.00
+t=   0.7s  clase=unknown (OOD)  conf=0.61  agg=unknown
+    fondo    |███████████████         | 0.61
+    voces    |██████                  | 0.26
+    musica   |██                      | 0.07
+    trafico  |██                      | 0.06
+    arrastre |                        | 0.00
+t=   0.7s  clase=unknown (OOD)  conf=0.51  agg=unknown
+    fondo    |████████████            | 0.51
+    voces    |███                     | 0.13
+    musica   |███                     | 0.14
+    trafico  |█████                   | 0.22
+    arrastre |                        | 0.00
+t=   0.8s  clase=unknown (OOD)  conf=0.56  agg=unknown
+    fondo    |█████████████           | 0.56
+    voces    |██████                  | 0.24
+    musica   |█                       | 0.06
+    trafico  |████                    | 0.15
+    arrastre |                        | 0.00
+t=   0.8s  clase=unknown (OOD)  conf=0.76  agg=unknown
+    fondo    |██████████████████      | 0.76
+    voces    |██                      | 0.07
+    musica   |███                     | 0.12
+    trafico  |█                       | 0.05
+    arrastre |                        | 0.00
+t=   0.8s  clase=fondo          conf=0.92  agg=unknown
+    fondo    |██████████████████████  | 0.92
+    voces    |█                       | 0.03
+    musica   |█                       | 0.02
+    trafico  |                        | 0.02
+    arrastre |                        | 0.00
+t=   0.8s  clase=unknown (OOD)  conf=0.77  agg=unknown
+    fondo    |██████████████████      | 0.77
+    voces    |█                       | 0.05
+    musica   |███                     | 0.13
+    trafico  |█                       | 0.05
+    arrastre |                        | 0.00
+t=   0.8s  clase=unknown (OOD)  conf=0.44  agg=unknown
+    fondo    |█████████               | 0.39
+    voces    |███████████             | 0.44
+    musica   |██                      | 0.07
+    trafico  |██                      | 0.10
+    arrastre |                        | 0.00
+t=   0.8s  clase=unknown (OOD)  conf=0.60  agg=unknown
+    fondo    |██████████████          | 0.60
+    voces    |██████                  | 0.26
+    musica   |█                       | 0.04
+    trafico  |██                      | 0.10
+    arrastre |                        | 0.00
+t=   0.8s  clase=unknown (OOD)  conf=0.51  agg=unknown
+    fondo    |████████████            | 0.51
+    voces    |█████                   | 0.22
+    musica   |███                     | 0.14
+    trafico  |███                     | 0.13
+    arrastre |                        | 0.00
+t=   0.8s  clase=unknown (OOD)  conf=0.53  agg=unknown
+    fondo    |███████                 | 0.29
+    voces    |█████████████           | 0.53
+    musica   |█                       | 0.05
+    trafico  |███                     | 0.12
+    arrastre |                        | 0.00
+t=   0.8s  clase=unknown (OOD)  conf=0.40  agg=unknown
+    fondo    |█████████               | 0.35
+    voces    |██████████              | 0.40
+    musica   |██                      | 0.10
+    trafico  |████                    | 0.15
+    arrastre |                        | 0.00
+t=   0.8s  clase=unknown (OOD)  conf=0.40  agg=unknown
+    fondo    |█████████               | 0.35
+    voces    |██████████              | 0.40
+    musica   |██                      | 0.10
+    trafico  |████                    | 0.15
+    arrastre |                        | 0.00
+t=   0.8s  clase=unknown (OOD)  conf=0.35  agg=unknown
+    fondo    |███████                 | 0.31
+    voces    |████████                | 0.35
+    musica   |███                     | 0.13
+    trafico  |█████                   | 0.22
+    arrastre |                        | 0.00
+t=   0.8s  clase=unknown (OOD)  conf=0.40  agg=unknown
+    fondo    |████████                | 0.35
+    voces    |████                    | 0.15
+    musica   |██████████              | 0.40
+    trafico  |██                      | 0.09
+    arrastre |                        | 0.00
+t=   0.9s  clase=unknown (OOD)  conf=0.48  agg=unknown
+    fondo    |██████                  | 0.26
+    voces    |████████████            | 0.48
+    musica   |██                      | 0.07
+    trafico  |████                    | 0.19
+    arrastre |                        | 0.00
+t=   1.2s  clase=unknown (OOD)  conf=0.63  agg=unknown
+    fondo    |███████████████         | 0.63
+    voces    |████                    | 0.17
+    musica   |███                     | 0.10
+    trafico  |██                      | 0.10
+    arrastre |                        | 0.00
+t=   1.4s  clase=unknown (OOD)  conf=0.47  agg=unknown
+    fondo    |███████████             | 0.47
+    voces    |███                     | 0.12
+    musica   |█████                   | 0.20
+    trafico  |█████                   | 0.20
+    arrastre |                        | 0.00
+t=   1.7s  clase=unknown (OOD)  conf=0.39  agg=unknown
+    fondo    |█████████               | 0.39
+    voces    |████                    | 0.17
+    musica   |███████                 | 0.27
+    trafico  |████                    | 0.17
+    arrastre |                        | 0.00
+t=   1.9s  clase=unknown (OOD)  conf=0.39  agg=unknown
+    fondo    |█████                   | 0.22
+    voces    |████                    | 0.15
+    musica   |██████                  | 0.24
+    trafico  |█████████               | 0.39
+    arrastre |                        | 0.00
+t=   2.1s  clase=unknown (OOD)  conf=0.48  agg=unknown
+    fondo    |██                      | 0.10
+    voces    |███                     | 0.11
+    musica   |███████                 | 0.30
+    trafico  |████████████            | 0.48
+    arrastre |                        | 0.00
+t=   2.4s  clase=unknown (OOD)  conf=0.54  agg=unknown
+    fondo    |█████████████           | 0.54
+    voces    |███                     | 0.14
+    musica   |██                      | 0.09
+    trafico  |██████                  | 0.23
+    arrastre |                        | 0.00
+t=   2.6s  clase=unknown (OOD)  conf=0.50  agg=unknown
+    fondo    |████████████            | 0.50
+    voces    |██                      | 0.08
+    musica   |██                      | 0.08
+    trafico  |████████                | 0.34
+    arrastre |                        | 0.00
+t=   2.9s  clase=unknown (OOD)  conf=0.54  agg=unknown
+    fondo    |█████████████           | 0.54
+    voces    |███                     | 0.14
+    musica   |██                      | 0.09
+    trafico  |██████                  | 0.23
+    arrastre |                        | 0.00
+t=   3.1s  clase=unknown (OOD)  conf=0.52  agg=unknown
+    fondo    |███████                 | 0.28
+    voces    |██                      | 0.07
+    musica   |███                     | 0.12
+    trafico  |████████████            | 0.52
+    arrastre |                        | 0.00
+t=   3.4s  clase=unknown (OOD)  conf=0.51  agg=unknown
+    fondo    |████████████            | 0.51
+    voces    |███                     | 0.13
+    musica   |███                     | 0.14
+    trafico  |█████                   | 0.22
+    arrastre |                        | 0.00
+t=   3.7s  clase=unknown (OOD)  conf=0.77  agg=unknown
+    fondo    |██████████████████      | 0.77
+    voces    |██                      | 0.08
+    musica   |█                       | 0.03
+    trafico  |███                     | 0.13
+    arrastre |                        | 0.00
+t=   3.9s  clase=unknown (OOD)  conf=0.65  agg=unknown
+    fondo    |███████████████         | 0.65
+    voces    |███                     | 0.11
+    musica   |████                    | 0.18
+    trafico  |██                      | 0.07
+    arrastre |                        | 0.00
+t=   4.2s  clase=unknown (OOD)  conf=0.36  agg=unknown
+    fondo    |████████                | 0.32
+    voces    |█████████               | 0.36
+    musica   |██                      | 0.09
+    trafico  |█████                   | 0.23
+    arrastre |                        | 0.00
+t=   4.4s  clase=unknown (OOD)  conf=0.78  agg=unknown
+    fondo    |███████████████████     | 0.78
+    voces    |██                      | 0.08
+    musica   |                        | 0.01
+    trafico  |███                     | 0.13
+    arrastre |                        | 0.00
+t=   4.6s  clase=unknown (OOD)  conf=0.75  agg=unknown
+    fondo    |██████████████████      | 0.75
+    voces    |███                     | 0.12
+    musica   |                        | 0.01
+    trafico  |███                     | 0.12
+    arrastre |                        | 0.00
+t=   4.9s  clase=unknown (OOD)  conf=0.78  agg=unknown
+    fondo    |███████████████████     | 0.78
+    voces    |██                      | 0.08
+    musica   |                        | 0.01
+    trafico  |███                     | 0.13
+    arrastre |                        | 0.00
+t=   5.1s  clase=unknown (OOD)  conf=0.46  agg=unknown
+    fondo    |███████████             | 0.46
+    voces    |█████                   | 0.20
+    musica   |█                       | 0.03
+    trafico  |████████                | 0.32
+    arrastre |                        | 0.00
+t=   5.4s  clase=unknown (OOD)  conf=0.50  agg=unknown
+    fondo    |████████████            | 0.50
+    voces    |██                      | 0.08
+    musica   |██                      | 0.08
+    trafico  |████████                | 0.34
+    arrastre |                        | 0.00
+t=   5.6s  clase=unknown (OOD)  conf=0.32  agg=unknown
+    fondo    |███████                 | 0.28
+    voces    |█████                   | 0.20
+    musica   |█████                   | 0.20
+    trafico  |████████                | 0.32
+    arrastre |                        | 0.00
+t=   5.9s  clase=unknown (OOD)  conf=0.66  agg=unknown
+    fondo    |███                     | 0.14
+    voces    |█                       | 0.04
+    musica   |████                    | 0.16
+    trafico  |████████████████        | 0.66
+    arrastre |                        | 0.00
+t=   6.2s  clase=unknown (OOD)  conf=0.53  agg=unknown
+    fondo    |███████                 | 0.29
+    voces    |█                       | 0.05
+    musica   |███                     | 0.13
+    trafico  |█████████████           | 0.53
+    arrastre |                        | 0.00
+=== fin demo: 8 ventanas ===
