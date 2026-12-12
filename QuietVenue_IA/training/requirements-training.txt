@@ -1,0 +1,12 @@
+numpy>=2.0
+scipy>=1.14
+pandas>=2.2
+soundfile>=0.13
+librosa>=0.10
+soxr>=0.5
+resampy>=0.4
+tqdm>=4.66
+matplotlib>=3.9
+pyyaml>=6.0
+tensorflow-cpu>=2.18
+tensorflow-model-optimization>=0.8

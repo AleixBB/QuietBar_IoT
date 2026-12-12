@@ -1,0 +1,52 @@
+# Quiet Venue M1 - training_report.md
+
+## Dispositivo y coste temporal
+- Dispositivo usado: **CPU**
+- Log: Sin GPU utilizable por TensorFlow en esta plataforma (TF>=2.11 en Windows nativo no usa GPU; se requeriria WSL2/DirectML). Entrenamiento 100% en CPU.
+- Tiempo total de entrenamiento: 384.4 s (124 epochs)
+- (GPU no disponible en Windows nativo con TF>=2.11; pipeline 100% CPU. Con GPU funcional
+  se usaria batch_size 256; en CPU batch_size 64. El modelo ~32405 params
+  tarda segundos por epoch en CPU.)
+
+## Metricas
+### test (dev split propio)
+- F1 macro: 0.8319
+- F1 por clase: {
+  "fondo": 0.7641420785566623,
+  "voces": 0.8432982917214192,
+  "musica": 0.8500249128051819,
+  "trafico": 0.720061255742726,
+  "arrastre": 0.9819004524886877
+}
+- **F1 arrastre: 0.9819** (objetivo >= 0.90)
+- Gate OOD: {"umbral_confianza": 0.9853524565696716, "TPR_sobre_OOD": 0.95}
+- Ventanas de arrastre mal clasificadas (clip_id): []
+
+### test-2 (eval set FSD50K, independiente)
+- F1 macro: 0.7312 (objetivo >= 0.85)
+- F1 por clase: {
+  "fondo": 0.6928247048138056,
+  "voces": 0.6019563581640331,
+  "musica": 0.7420331137617946,
+  "trafico": 0.6213566507684154,
+  "arrastre": 0.9976720984369805
+}
+- Gate OOD: {"umbral_confianza": 0.9806500673294067, "TPR_sobre_OOD": 0.95}
+
+## Paridad INT8 vs float (100 ventanas, TFLite Interpreter)
+- F1 macro float: 0.7829138818084274
+- F1 macro int8: 0.7691814257251682
+- Caida: 0.013732456083259126 puntos (limite 2.0) -> OK
+
+## Presupuesto (limites vs medidos)
+| Metrica | Limite | Medido | Estado |
+|---|---|---|---|
+| Tamanio .tflite | <= 128 KB | 54.3 KB | OK |
+| MACs/inferencia | <= 1 MMAC | 0.969 MMAC (969312 MACs) | OK |
+| Latencia estimada (ESP32-C6 @160 MHz, 15 ciclos/MAC) | - | 90.87 ms | info |
+
+## Artefactos finales (sin audio crudo)
+- data/processed/dataset.npz (solo features)
+- export/model_int8.tflite
+
+FASE 6b COMPLETA -> training_report.md

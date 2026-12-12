@@ -10,18 +10,10 @@ Modelo: `model/model_int8.tflite` (54.3 KB, ~0.97 MMACs, 2 entradas, softmax de 
 clases). **Nunca se persiste audio crudo en disco**: solo features en memoria y
 predicciones.
 
-## Entorno probado
-
-- MacBook Air M1 (2020), `MacBookAir10,1`, macOS 27.2 (26B123), arm64
-- Python 3.14.2 de Homebrew (`/opt/homebrew/bin/python3.14`) — necesario porque
-  los wheels arm64 de `ai-edge-litert` llegan hasta cp314
-- Venv local en `quiet-venue-demo/.venv`
-
 ## Instalación
 
 ```bash
-cd quiet-venue-demo
-/opt/homebrew/bin/python3.14 -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements-mac.txt
 ```
@@ -178,29 +170,3 @@ sudo .venv/bin/python demo_mac.py --vib-source iokit   # vía con privilegios
 - En un Mac con IMU, la misma demo con `--vib-source iokit` clasifica ventanas
   en vivo con vibración real: al arrastrar/golpear el portátil, la rama de
   vibración dispara `arrastre` aunque el micrófono esté en silencio.
-
-## Estructura
-
-```
-quiet-venue-demo/
-  demo_mac.py            programa principal (live / --selftest / --wav)
-  sensors_mac.py         MicStream (sounddevice) + AccelStream (IOKit/ctypes, lector real del SMS) + SyntheticVib
-  test_sms.py            prueba de realidad + diagnóstico del SMS (tryall/diag)
-  features.py            log-mel 32x31, 12 features de vibración, cuantización, postproceso OOD
-  model/                 model_int8.tflite, model_params.json, mel_bank.h, norm_params.h
-  requirements-mac.txt   dependencias pip (macOS arm64, Python 3.14)
-  demo_run.txt           transcripción de la demo en vivo
-  selftest_run.txt       transcripción del selftest
-  sms_test_run.txt       evidencia del diagnóstico del SMS (test_sms.py)
-  PROMPT_SMS_WORK.md     encargo original del trabajo
-  README.md              este archivo
-```
-
-## Referencias
-
-- [olvvier/apple-silicon-accelerometer (macimu)](https://github.com/olvvier/apple-silicon-accelerometer) — lector Python (sudo) del IMU tras el SPU, formato int32 @6/10/14 escala 1/65536; README: IMU en M2+.
-- [JabrailShahbazov/macbook-motion](https://github.com/JabrailShahbazov/macbook-motion) — lector Rust sin root en macOS 27; documenta el wake con `SensorPropertyReportingState`/`SensorPropertyPowerState`/`ReportInterval` en `AppleSPUHIDDriver`.
-- [taigrr/spank](https://github.com/taigrr/spank) y [Knock](https://tryknock.app) — apps que usan el mismo sensor; requieren M2+ (el M1 base queda excluido).
-- [keyslam: Which MacBooks have an accelerometer?](https://keyslam.com/blog/which-macbooks-have-an-accelerometer/) — tabla de modelos con/sin IMU (MacBookAir10,1: sin sensor).
-- [Haptyk](https://techilabs.com/apps/haptyk/) — "the sensor is absent from the M1 MacBook Air".
-- [Apple Developer Forums: kIOReturnNotPermitted from IOHIDManagerOpen](https://developer.apple.com/forums/thread/744577) — TCC/Input Monitoring y "responsible code" en herramientas de línea de comandos.

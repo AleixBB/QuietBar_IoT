@@ -1,0 +1,49 @@
+# Quiet Venue M1 - configuracion global del pipeline
+seed: 42
+
+data:
+  raw_dir: data/raw/fsd50k
+  processed_dir: data/processed
+  manifest_path: data/manifest.csv
+
+audio:
+  sample_rate: 16000        # remuestreo objetivo (FSD50K esta a 44.1 kHz)
+  window_sec: 0.5
+  window_samples: 8000
+  hop_samples: 4000          # solape 50%
+  fft_size: 512
+  hop_fft: 256
+  n_mels: 32
+  fmin: 20
+  fmax: 8000
+  energy_percentile_drop: 2  # descartar ventanas bajo este percentil (clases de evento)
+
+vibration:
+  odr_hz: 400               # ODR de captura LIS3DH
+  samples_per_window: 200   # 0.5 s a 400 Hz
+  axes: 3
+  sim_rate_hz: 4000
+  scale_g: 2.0              # +/-2g, cuantizacion 10-bit
+  noise_mg_rms: 2.0
+  gravity_offset_deg: 10
+  missing_dropout_p: 0.5    # p de marcar vib_missing=1 en clases no-arrastre
+
+classes: [fondo, voces, musica, trafico, arrastre]
+num_classes: 5
+ood_class_index: 5          # flag "unknown" (sin clase softmax propia)
+
+training:
+  device: auto                # auto|cpu|cuda
+  epochs: 300
+  batch_size_gpu: 256
+  batch_size_cpu: 64
+  learning_rate: 0.001
+  early_stopping_patience: 40
+  target_windows_per_class: [1000, 3000]   # balance tras ventaneado
+
+budget:
+  max_mmac_per_inference: 1.0   # 1 MMAC
+  max_tflite_kb: 128
+  cycles_per_mac: 15
+  cpu_mhz: 160
+  max_f1_parity_drop: 2.0       # puntos de F1 macro float->int8

@@ -1,0 +1,9 @@
+{
+  "device": "CPU",
+  "device_log": "Sin GPU utilizable por TensorFlow en esta plataforma (TF>=2.11 en Windows nativo no usa GPU; se requeriria WSL2/DirectML). Entrenamiento 100% en CPU.",
+  "params": 32405,
+  "macs_per_inference": 969312,
+  "tflite_kb": 54.265625,
+  "time_total_s": 384.4303696155548,
+  "epochs_run": 124
+}

@@ -1,0 +1,132 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796729988.610808   27296 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796729992.091162   27296 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING:tensorflow:From C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+WARNING:tensorflow:From C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\site-packages\tf_keras\src\backend.py:1400: The name tf.executing_eagerly_outside_functions is deprecated. Please use tf.compat.v1.executing_eagerly_outside_functions instead.
+
+WARNING:tensorflow:From C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\site-packages\tf_keras\src\layers\normalization\batch_normalization.py:979: The name tf.nn.fused_batch_norm is deprecated. Please use tf.compat.v1.nn.fused_batch_norm instead.
+
+C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\site-packages\tensorflow\lite\python\interpreter.py:468: UserWarning:     Warning: tf.lite.Interpreter is deprecated and is scheduled for deletion in
+    TF 2.20. Please use the LiteRT interpreter from the ai_edge_litert package.
+    See the [migration guide](https://ai.google.dev/edge/litert/migration)
+    for details.
+    
+  warnings.warn(_INTERPRETER_DELETION_WARNING)
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+Calibracion val: F1 macro val 0.8318 -> 0.8351 con bias [ 0.  -0.3  0.   0.   0. ]
+{
+  "test": {
+    "f1_macro": 0.8101808837832646,
+    "f1_por_clase": {
+      "fondo": 0.7441538195045905,
+      "voces": 0.8087300223406083,
+      "musica": 0.8425940752602082,
+      "trafico": 0.6735260493222277,
+      "arrastre": 0.9819004524886877
+    },
+    "f1_arrastre": 0.9819004524886877,
+    "matriz_confusion_norm": [
+      [
+        0.716,
+        0.0023333333333333335,
+        0.021666666666666667,
+        0.25333333333333335,
+        0.006666666666666667
+      ],
+      [
+        0.03666666666666667,
+        0.7843333333333333,
+        0.105,
+        0.06966666666666667,
+        0.004333333333333333
+      ],
+      [
+        0.036333333333333336,
+        0.05366666666666667,
+        0.877,
+        0.030666666666666665,
+        0.0023333333333333335
+      ],
+      [
+        0.13533333333333333,
+        0.09933333333333333,
+        0.078,
+        0.6873333333333334,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "gate_ood": {
+      "umbral_confianza": 0.9699437022209167,
+      "TPR_sobre_OOD": 0.95
+    },
+    "arrastre_errores_clip_id": []
+  },
+  "test2": {
+    "f1_macro": 0.7309872201179652,
+    "f1_por_clase": {
+      "fondo": 0.6607650964274423,
+      "voces": 0.6242647058823528,
+      "musica": 0.7591542031975246,
+      "trafico": 0.613245860668541,
+      "arrastre": 0.9975062344139651
+    },
+    "f1_arrastre": 0.9975062344139651,
+    "matriz_confusion_norm": [
+      [
+        0.6966666666666667,
+        0.034333333333333334,
+        0.038,
+        0.231,
+        0.0
+      ],
+      [
+        0.17233333333333334,
+        0.566,
+        0.08766666666666667,
+        0.17333333333333334,
+        0.0006666666666666666
+      ],
+      [
+        0.056,
+        0.12833333333333333,
+        0.736,
+        0.07533333333333334,
+        0.004333333333333333
+      ],
+      [
+        0.18366666666666667,
+        0.08466666666666667,
+        0.07733333333333334,
+        0.6543333333333333,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "gate_ood": {
+      "umbral_confianza": 0.9624117612838745,
+      "TPR_sobre_OOD": 0.95
+    }
+  },
+  "paridad_int8": {
+    "f1_macro_float_100win": 0.7605171364412479,
+    "f1_macro_int8_100win": 0.7688514389613414,
+    "caida_puntos": -0.008334302520093595,
+    "nan_o_desviacion": false
+  }
+}
+FASE 6a COMPLETA

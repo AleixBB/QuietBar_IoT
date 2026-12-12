@@ -1,0 +1,513 @@
+{
+  "Vehicle_horn_and_car_horn_and_honking": {
+    "clips": 34,
+    "acc": 0.235,
+    "errores_hacia": {
+      "musica": 14,
+      "fondo": 9,
+      "voces": 3
+    }
+  },
+  "Bus": {
+    "clips": 20,
+    "acc": 0.3,
+    "errores_hacia": {
+      "fondo": 14
+    }
+  },
+  "Chatter": {
+    "clips": 150,
+    "acc": 0.413,
+    "errores_hacia": {
+      "trafico": 47,
+      "fondo": 31,
+      "musica": 10
+    }
+  },
+  "Mechanical_fan": {
+    "clips": 41,
+    "acc": 0.415,
+    "errores_hacia": {
+      "trafico": 22,
+      "musica": 2
+    }
+  },
+  "Aircraft": {
+    "clips": 46,
+    "acc": 0.457,
+    "errores_hacia": {
+      "fondo": 22,
+      "musica": 2,
+      "voces": 1
+    }
+  },
+  "Sigh": {
+    "clips": 32,
+    "acc": 0.469,
+    "errores_hacia": {
+      "fondo": 8,
+      "trafico": 5,
+      "musica": 4
+    }
+  },
+  "Boat_and_Water_vehicle": {
+    "clips": 18,
+    "acc": 0.5,
+    "errores_hacia": {
+      "fondo": 5,
+      "musica": 4
+    }
+  },
+  "Motor_vehicle_(road)": {
+    "clips": 331,
+    "acc": 0.529,
+    "errores_hacia": {
+      "fondo": 117,
+      "musica": 30,
+      "voces": 9
+    }
+  },
+  "Shout": {
+    "clips": 107,
+    "acc": 0.533,
+    "errores_hacia": {
+      "fondo": 22,
+      "trafico": 21,
+      "musica": 7
+    }
+  },
+  "Vehicle": {
+    "clips": 495,
+    "acc": 0.539,
+    "errores_hacia": {
+      "fondo": 169,
+      "musica": 42,
+      "voces": 17
+    }
+  },
+  "Accordion": {
+    "clips": 25,
+    "acc": 0.56,
+    "errores_hacia": {
+      "voces": 10,
+      "trafico": 1
+    }
+  },
+  "Fixed-wing_aircraft_and_airplane": {
+    "clips": 23,
+    "acc": 0.565,
+    "errores_hacia": {
+      "fondo": 10
+    }
+  },
+  "Male_speech_and_man_speaking": {
+    "clips": 208,
+    "acc": 0.572,
+    "errores_hacia": {
+      "trafico": 39,
+      "fondo": 32,
+      "musica": 17
+    }
+  },
+  "Traffic_noise_and_roadway_noise": {
+    "clips": 78,
+    "acc": 0.59,
+    "errores_hacia": {
+      "fondo": 32
+    }
+  },
+  "Truck": {
+    "clips": 25,
+    "acc": 0.6,
+    "errores_hacia": {
+      "fondo": 6,
+      "musica": 4
+    }
+  },
+  "Computer_keyboard": {
+    "clips": 63,
+    "acc": 0.603,
+    "errores_hacia": {
+      "trafico": 11,
+      "voces": 9,
+      "fondo": 5
+    }
+  },
+  "Engine": {
+    "clips": 333,
+    "acc": 0.613,
+    "errores_hacia": {
+      "fondo": 105,
+      "voces": 12,
+      "musica": 12
+    }
+  },
+  "Speech": {
+    "clips": 330,
+    "acc": 0.627,
+    "errores_hacia": {
+      "trafico": 54,
+      "fondo": 43,
+      "musica": 25
+    }
+  },
+  "Human_voice": {
+    "clips": 673,
+    "acc": 0.632,
+    "errores_hacia": {
+      "trafico": 102,
+      "fondo": 88,
+      "musica": 56
+    }
+  },
+  "Electric_guitar": {
+    "clips": 96,
+    "acc": 0.635,
+    "errores_hacia": {
+      "voces": 19,
+      "trafico": 11,
+      "fondo": 5
+    }
+  },
+  "Train": {
+    "clips": 62,
+    "acc": 0.661,
+    "errores_hacia": {
+      "fondo": 15,
+      "musica": 5,
+      "voces": 1
+    }
+  },
+  "Car_passing_by": {
+    "clips": 65,
+    "acc": 0.662,
+    "errores_hacia": {
+      "fondo": 21,
+      "voces": 1
+    }
+  },
+  "Subway_and_metro_and_underground": {
+    "clips": 12,
+    "acc": 0.667,
+    "errores_hacia": {
+      "fondo": 3,
+      "voces": 1
+    }
+  },
+  "Motorcycle": {
+    "clips": 55,
+    "acc": 0.673,
+    "errores_hacia": {
+      "fondo": 17,
+      "musica": 1
+    }
+  },
+  "Conversation": {
+    "clips": 35,
+    "acc": 0.686,
+    "errores_hacia": {
+      "trafico": 5,
+      "fondo": 5,
+      "musica": 1
+    }
+  },
+  "Tambourine": {
+    "clips": 32,
+    "acc": 0.688,
+    "errores_hacia": {
+      "voces": 8,
+      "trafico": 2
+    }
+  },
+  "Child_speech_and_kid_speaking": {
+    "clips": 39,
+    "acc": 0.692,
+    "errores_hacia": {
+      "trafico": 5,
+      "musica": 4,
+      "fondo": 3
+    }
+  },
+  "Doorbell": {
+    "clips": 13,
+    "acc": 0.692,
+    "errores_hacia": {
+      "voces": 3,
+      "trafico": 1
+    }
+  },
+  "Race_car_and_auto_racing": {
+    "clips": 20,
+    "acc": 0.7,
+    "errores_hacia": {
+      "fondo": 6
+    }
+  },
+  "Bell": {
+    "clips": 147,
+    "acc": 0.701,
+    "errores_hacia": {
+      "trafico": 21,
+      "voces": 15,
+      "fondo": 8
+    }
+  },
+  "Female_speech_and_woman_speaking": {
+    "clips": 107,
+    "acc": 0.701,
+    "errores_hacia": {
+      "trafico": 16,
+      "fondo": 11,
+      "musica": 5
+    }
+  },
+  "Keyboard_(musical)": {
+    "clips": 147,
+    "acc": 0.701,
+    "errores_hacia": {
+      "trafico": 21,
+      "voces": 14,
+      "fondo": 9
+    }
+  },
+  "Drum": {
+    "clips": 105,
+    "acc": 0.705,
+    "errores_hacia": {
+      "trafico": 17,
+      "voces": 9,
+      "fondo": 5
+    }
+  },
+  "Raindrop": {
+    "clips": 61,
+    "acc": 0.705,
+    "errores_hacia": {
+      "trafico": 11,
+      "voces": 4,
+      "musica": 3
+    }
+  },
+  "Engine_starting": {
+    "clips": 56,
+    "acc": 0.714,
+    "errores_hacia": {
+      "fondo": 14,
+      "voces": 2
+    }
+  },
+  "Guitar": {
+    "clips": 201,
+    "acc": 0.716,
+    "errores_hacia": {
+      "voces": 30,
+      "trafico": 18,
+      "fondo": 8
+    }
+  },
+  "Music": {
+    "clips": 912,
+    "acc": 0.721,
+    "errores_hacia": {
+      "voces": 111,
+      "trafico": 88,
+      "fondo": 51
+    }
+  },
+  "Percussion": {
+    "clips": 363,
+    "acc": 0.722,
+    "errores_hacia": {
+      "trafico": 38,
+      "voces": 32,
+      "fondo": 28
+    }
+  },
+  "Musical_instrument": {
+    "clips": 904,
+    "acc": 0.726,
+    "errores_hacia": {
+      "voces": 111,
+      "trafico": 83,
+      "fondo": 50
+    }
+  },
+  "Yell": {
+    "clips": 34,
+    "acc": 0.735,
+    "errores_hacia": {
+      "trafico": 5,
+      "musica": 3,
+      "fondo": 1
+    }
+  },
+  "Snare_drum": {
+    "clips": 46,
+    "acc": 0.739,
+    "errores_hacia": {
+      "voces": 5,
+      "trafico": 4,
+      "fondo": 3
+    }
+  },
+  "Drum_kit": {
+    "clips": 21,
+    "acc": 0.762,
+    "errores_hacia": {
+      "trafico": 3,
+      "voces": 2
+    }
+  },
+  "Organ": {
+    "clips": 13,
+    "acc": 0.769,
+    "errores_hacia": {
+      "voces": 3
+    }
+  },
+  "Piano": {
+    "clips": 31,
+    "acc": 0.774,
+    "errores_hacia": {
+      "trafico": 6,
+      "voces": 1
+    }
+  },
+  "Acoustic_guitar": {
+    "clips": 68,
+    "acc": 0.779,
+    "errores_hacia": {
+      "voces": 8,
+      "trafico": 5,
+      "fondo": 1
+    }
+  },
+  "Church_bell": {
+    "clips": 24,
+    "acc": 0.792,
+    "errores_hacia": {
+      "trafico": 3,
+      "fondo": 1,
+      "voces": 1
+    }
+  },
+  "Harp": {
+    "clips": 44,
+    "acc": 0.795,
+    "errores_hacia": {
+      "voces": 4,
+      "trafico": 4,
+      "fondo": 1
+    }
+  },
+  "Cowbell": {
+    "clips": 15,
+    "acc": 0.8,
+    "errores_hacia": {
+      "trafico": 2,
+      "voces": 1
+    }
+  },
+  "Wind": {
+    "clips": 76,
+    "acc": 0.816,
+    "errores_hacia": {
+      "trafico": 8,
+      "musica": 5,
+      "voces": 1
+    }
+  },
+  "Marimba_and_xylophone": {
+    "clips": 22,
+    "acc": 0.818,
+    "errores_hacia": {
+      "voces": 2,
+      "trafico": 2
+    }
+  },
+  "Rain": {
+    "clips": 176,
+    "acc": 0.824,
+    "errores_hacia": {
+      "trafico": 23,
+      "voces": 5,
+      "musica": 3
+    }
+  },
+  "Mallet_percussion": {
+    "clips": 88,
+    "acc": 0.83,
+    "errores_hacia": {
+      "voces": 5,
+      "trafico": 4,
+      "fondo": 3
+    }
+  },
+  "Bass_guitar": {
+    "clips": 32,
+    "acc": 0.844,
+    "errores_hacia": {
+      "voces": 3,
+      "fondo": 2
+    }
+  },
+  "Bass_drum": {
+    "clips": 39,
+    "acc": 0.846,
+    "errores_hacia": {
+      "trafico": 4,
+      "voces": 2
+    }
+  },
+  "Laughter": {
+    "clips": 133,
+    "acc": 0.85,
+    "errores_hacia": {
+      "trafico": 10,
+      "fondo": 9,
+      "musica": 1
+    }
+  },
+  "Trumpet": {
+    "clips": 27,
+    "acc": 0.889,
+    "errores_hacia": {
+      "trafico": 1,
+      "voces": 1,
+      "fondo": 1
+    }
+  },
+  "Thunder": {
+    "clips": 118,
+    "acc": 0.949,
+    "errores_hacia": {
+      "trafico": 3,
+      "musica": 3
+    }
+  },
+  "Thunderstorm": {
+    "clips": 121,
+    "acc": 0.95,
+    "errores_hacia": {
+      "trafico": 3,
+      "musica": 3
+    }
+  },
+  "Giggle": {
+    "clips": 41,
+    "acc": 0.976,
+    "errores_hacia": {
+      "fondo": 1
+    }
+  },
+  "Drawer_open_or_close": {
+    "clips": 57,
+    "acc": 1.0,
+    "errores_hacia": {}
+  },
+  "Squeak": {
+    "clips": 150,
+    "acc": 1.0,
+    "errores_hacia": {}
+  }
+}

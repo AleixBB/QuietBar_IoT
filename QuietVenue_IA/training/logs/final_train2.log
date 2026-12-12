@@ -1,0 +1,312 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796730026.525262   50996 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796730029.010366   50996 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING:tensorflow:From C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+WARNING:tensorflow:From C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\site-packages\tf_keras\src\backend.py:1400: The name tf.executing_eagerly_outside_functions is deprecated. Please use tf.compat.v1.executing_eagerly_outside_functions instead.
+
+WARNING:tensorflow:From C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\site-packages\tf_keras\src\layers\normalization\batch_normalization.py:979: The name tf.nn.fused_batch_norm is deprecated. Please use tf.compat.v1.nn.fused_batch_norm instead.
+
+Sin GPU utilizable por TensorFlow en esta plataforma (TF>=2.11 en Windows nativo no usa GPU; se requeriria WSL2/DirectML). Entrenamiento 100% en CPU.
+Params: 32405  MACs/inferencia: 969312
+Epoch 1/200
+WARNING:tensorflow:From C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\site-packages\tf_keras\src\utils\tf_utils.py:492: The name tf.ragged.RaggedTensorValue is deprecated. Please use tf.compat.v1.ragged.RaggedTensorValue instead.
+
+WARNING:tensorflow:From C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\site-packages\tf_keras\src\engine\base_layer_utils.py:384: The name tf.executing_eagerly_outside_functions is deprecated. Please use tf.compat.v1.executing_eagerly_outside_functions instead.
+
+234/234 - 5s - loss: 1.2678 - accuracy: 0.4500 - val_loss: 1.3262 - val_accuracy: 0.3333 - 5s/epoch - 20ms/step
+Epoch 2/200
+234/234 - 3s - loss: 1.1248 - accuracy: 0.5187 - val_loss: 1.0874 - val_accuracy: 0.5073 - 3s/epoch - 12ms/step
+Epoch 3/200
+234/234 - 3s - loss: 1.0915 - accuracy: 0.5348 - val_loss: 0.9438 - val_accuracy: 0.6343 - 3s/epoch - 13ms/step
+Epoch 4/200
+234/234 - 3s - loss: 1.0659 - accuracy: 0.5509 - val_loss: 1.0325 - val_accuracy: 0.6017 - 3s/epoch - 13ms/step
+Epoch 5/200
+234/234 - 3s - loss: 1.0362 - accuracy: 0.5625 - val_loss: 1.1477 - val_accuracy: 0.5736 - 3s/epoch - 12ms/step
+Epoch 6/200
+234/234 - 3s - loss: 1.0243 - accuracy: 0.5684 - val_loss: 0.8770 - val_accuracy: 0.6673 - 3s/epoch - 13ms/step
+Epoch 7/200
+234/234 - 3s - loss: 1.0048 - accuracy: 0.5812 - val_loss: 0.8352 - val_accuracy: 0.6700 - 3s/epoch - 13ms/step
+Epoch 8/200
+234/234 - 3s - loss: 1.0039 - accuracy: 0.5851 - val_loss: 0.9092 - val_accuracy: 0.6462 - 3s/epoch - 13ms/step
+Epoch 9/200
+234/234 - 3s - loss: 0.9867 - accuracy: 0.5910 - val_loss: 0.9001 - val_accuracy: 0.6466 - 3s/epoch - 12ms/step
+Epoch 10/200
+234/234 - 3s - loss: 0.9715 - accuracy: 0.6008 - val_loss: 0.9735 - val_accuracy: 0.6504 - 3s/epoch - 13ms/step
+Epoch 11/200
+234/234 - 3s - loss: 0.9780 - accuracy: 0.6019 - val_loss: 0.8018 - val_accuracy: 0.6958 - 3s/epoch - 13ms/step
+Epoch 12/200
+234/234 - 3s - loss: 0.9624 - accuracy: 0.6071 - val_loss: 0.7995 - val_accuracy: 0.6889 - 3s/epoch - 13ms/step
+Epoch 13/200
+234/234 - 3s - loss: 0.9539 - accuracy: 0.6117 - val_loss: 0.8335 - val_accuracy: 0.6756 - 3s/epoch - 14ms/step
+Epoch 14/200
+234/234 - 3s - loss: 0.9451 - accuracy: 0.6135 - val_loss: 0.8402 - val_accuracy: 0.6641 - 3s/epoch - 14ms/step
+Epoch 15/200
+234/234 - 3s - loss: 0.9424 - accuracy: 0.6179 - val_loss: 0.8057 - val_accuracy: 0.6997 - 3s/epoch - 14ms/step
+Epoch 16/200
+234/234 - 3s - loss: 0.9336 - accuracy: 0.6230 - val_loss: 0.8524 - val_accuracy: 0.6901 - 3s/epoch - 13ms/step
+Epoch 17/200
+234/234 - 3s - loss: 0.9279 - accuracy: 0.6238 - val_loss: 0.8505 - val_accuracy: 0.6835 - 3s/epoch - 14ms/step
+Epoch 18/200
+234/234 - 3s - loss: 0.9193 - accuracy: 0.6304 - val_loss: 0.7700 - val_accuracy: 0.6885 - 3s/epoch - 13ms/step
+Epoch 19/200
+234/234 - 3s - loss: 0.9163 - accuracy: 0.6331 - val_loss: 0.7395 - val_accuracy: 0.7338 - 3s/epoch - 14ms/step
+Epoch 20/200
+234/234 - 3s - loss: 0.9095 - accuracy: 0.6332 - val_loss: 0.7347 - val_accuracy: 0.7208 - 3s/epoch - 14ms/step
+Epoch 21/200
+234/234 - 3s - loss: 0.9102 - accuracy: 0.6358 - val_loss: 0.7963 - val_accuracy: 0.6966 - 3s/epoch - 13ms/step
+Epoch 22/200
+234/234 - 3s - loss: 0.8993 - accuracy: 0.6407 - val_loss: 0.7735 - val_accuracy: 0.7155 - 3s/epoch - 14ms/step
+Epoch 23/200
+234/234 - 3s - loss: 0.8951 - accuracy: 0.6428 - val_loss: 0.7721 - val_accuracy: 0.7130 - 3s/epoch - 13ms/step
+Epoch 24/200
+234/234 - 3s - loss: 0.8987 - accuracy: 0.6348 - val_loss: 0.7448 - val_accuracy: 0.7222 - 3s/epoch - 14ms/step
+Epoch 25/200
+234/234 - 3s - loss: 0.8936 - accuracy: 0.6419 - val_loss: 0.7822 - val_accuracy: 0.6960 - 3s/epoch - 13ms/step
+Epoch 26/200
+234/234 - 3s - loss: 0.8885 - accuracy: 0.6462 - val_loss: 0.7883 - val_accuracy: 0.6980 - 3s/epoch - 13ms/step
+Epoch 27/200
+234/234 - 3s - loss: 0.8821 - accuracy: 0.6438 - val_loss: 0.7483 - val_accuracy: 0.7256 - 3s/epoch - 13ms/step
+Epoch 28/200
+234/234 - 3s - loss: 0.8850 - accuracy: 0.6507 - val_loss: 0.7041 - val_accuracy: 0.7333 - 3s/epoch - 13ms/step
+Epoch 29/200
+234/234 - 3s - loss: 0.8829 - accuracy: 0.6516 - val_loss: 0.7060 - val_accuracy: 0.7374 - 3s/epoch - 13ms/step
+Epoch 30/200
+234/234 - 3s - loss: 0.8743 - accuracy: 0.6510 - val_loss: 0.6977 - val_accuracy: 0.7441 - 3s/epoch - 13ms/step
+Epoch 31/200
+234/234 - 3s - loss: 0.8775 - accuracy: 0.6540 - val_loss: 0.7616 - val_accuracy: 0.7167 - 3s/epoch - 13ms/step
+Epoch 32/200
+234/234 - 3s - loss: 0.8750 - accuracy: 0.6486 - val_loss: 0.6642 - val_accuracy: 0.7529 - 3s/epoch - 13ms/step
+Epoch 33/200
+234/234 - 3s - loss: 0.8614 - accuracy: 0.6581 - val_loss: 0.7504 - val_accuracy: 0.7192 - 3s/epoch - 13ms/step
+Epoch 34/200
+234/234 - 3s - loss: 0.8734 - accuracy: 0.6555 - val_loss: 0.7031 - val_accuracy: 0.7322 - 3s/epoch - 14ms/step
+Epoch 35/200
+234/234 - 3s - loss: 0.8624 - accuracy: 0.6555 - val_loss: 0.7546 - val_accuracy: 0.7110 - 3s/epoch - 14ms/step
+Epoch 36/200
+234/234 - 3s - loss: 0.8598 - accuracy: 0.6592 - val_loss: 0.7128 - val_accuracy: 0.7364 - 3s/epoch - 13ms/step
+Epoch 37/200
+234/234 - 3s - loss: 0.8597 - accuracy: 0.6595 - val_loss: 0.7140 - val_accuracy: 0.7355 - 3s/epoch - 14ms/step
+Epoch 38/200
+234/234 - 3s - loss: 0.8571 - accuracy: 0.6587 - val_loss: 0.7173 - val_accuracy: 0.7311 - 3s/epoch - 13ms/step
+Epoch 39/200
+234/234 - 3s - loss: 0.8468 - accuracy: 0.6621 - val_loss: 0.7209 - val_accuracy: 0.7313 - 3s/epoch - 13ms/step
+Epoch 40/200
+234/234 - 3s - loss: 0.8445 - accuracy: 0.6646 - val_loss: 0.7673 - val_accuracy: 0.7129 - 3s/epoch - 14ms/step
+Epoch 41/200
+234/234 - 3s - loss: 0.8429 - accuracy: 0.6663 - val_loss: 0.7184 - val_accuracy: 0.7378 - 3s/epoch - 13ms/step
+Epoch 42/200
+234/234 - 3s - loss: 0.8602 - accuracy: 0.6601 - val_loss: 0.6561 - val_accuracy: 0.7511 - 3s/epoch - 14ms/step
+Epoch 43/200
+234/234 - 4s - loss: 0.8475 - accuracy: 0.6638 - val_loss: 0.6765 - val_accuracy: 0.7597 - 4s/epoch - 16ms/step
+Epoch 44/200
+234/234 - 4s - loss: 0.8429 - accuracy: 0.6661 - val_loss: 0.6678 - val_accuracy: 0.7628 - 4s/epoch - 15ms/step
+Epoch 45/200
+234/234 - 3s - loss: 0.8371 - accuracy: 0.6719 - val_loss: 0.7298 - val_accuracy: 0.7323 - 3s/epoch - 14ms/step
+Epoch 46/200
+234/234 - 3s - loss: 0.8414 - accuracy: 0.6700 - val_loss: 0.6737 - val_accuracy: 0.7564 - 3s/epoch - 14ms/step
+Epoch 47/200
+234/234 - 3s - loss: 0.8375 - accuracy: 0.6664 - val_loss: 0.6527 - val_accuracy: 0.7585 - 3s/epoch - 14ms/step
+Epoch 48/200
+234/234 - 3s - loss: 0.8425 - accuracy: 0.6628 - val_loss: 0.6692 - val_accuracy: 0.7521 - 3s/epoch - 14ms/step
+Epoch 49/200
+234/234 - 3s - loss: 0.8244 - accuracy: 0.6726 - val_loss: 0.6577 - val_accuracy: 0.7533 - 3s/epoch - 14ms/step
+Epoch 50/200
+234/234 - 3s - loss: 0.8285 - accuracy: 0.6701 - val_loss: 0.6760 - val_accuracy: 0.7560 - 3s/epoch - 14ms/step
+Epoch 51/200
+234/234 - 3s - loss: 0.8352 - accuracy: 0.6696 - val_loss: 0.6956 - val_accuracy: 0.7503 - 3s/epoch - 14ms/step
+Epoch 52/200
+234/234 - 3s - loss: 0.8189 - accuracy: 0.6766 - val_loss: 0.6803 - val_accuracy: 0.7518 - 3s/epoch - 13ms/step
+Epoch 53/200
+234/234 - 3s - loss: 0.8255 - accuracy: 0.6718 - val_loss: 0.7011 - val_accuracy: 0.7396 - 3s/epoch - 13ms/step
+Epoch 54/200
+234/234 - 3s - loss: 0.8223 - accuracy: 0.6715 - val_loss: 0.6991 - val_accuracy: 0.7443 - 3s/epoch - 13ms/step
+Epoch 55/200
+234/234 - 3s - loss: 0.8231 - accuracy: 0.6755 - val_loss: 0.6784 - val_accuracy: 0.7488 - 3s/epoch - 13ms/step
+Epoch 56/200
+234/234 - 3s - loss: 0.8160 - accuracy: 0.6774 - val_loss: 0.7752 - val_accuracy: 0.7270 - 3s/epoch - 13ms/step
+Epoch 57/200
+234/234 - 3s - loss: 0.8259 - accuracy: 0.6758 - val_loss: 0.6757 - val_accuracy: 0.7584 - 3s/epoch - 14ms/step
+Epoch 58/200
+234/234 - 3s - loss: 0.8135 - accuracy: 0.6788 - val_loss: 0.6971 - val_accuracy: 0.7475 - 3s/epoch - 13ms/step
+Epoch 59/200
+234/234 - 3s - loss: 0.8176 - accuracy: 0.6757 - val_loss: 0.7115 - val_accuracy: 0.7474 - 3s/epoch - 14ms/step
+Epoch 60/200
+234/234 - 3s - loss: 0.8151 - accuracy: 0.6768 - val_loss: 0.6467 - val_accuracy: 0.7666 - 3s/epoch - 14ms/step
+Epoch 61/200
+234/234 - 3s - loss: 0.8220 - accuracy: 0.6802 - val_loss: 0.6547 - val_accuracy: 0.7518 - 3s/epoch - 14ms/step
+Epoch 62/200
+234/234 - 3s - loss: 0.8169 - accuracy: 0.6695 - val_loss: 0.6519 - val_accuracy: 0.7610 - 3s/epoch - 14ms/step
+Epoch 63/200
+234/234 - 3s - loss: 0.8058 - accuracy: 0.6833 - val_loss: 0.6613 - val_accuracy: 0.7621 - 3s/epoch - 15ms/step
+Epoch 64/200
+234/234 - 3s - loss: 0.8132 - accuracy: 0.6793 - val_loss: 0.6461 - val_accuracy: 0.7583 - 3s/epoch - 12ms/step
+Epoch 65/200
+234/234 - 3s - loss: 0.7986 - accuracy: 0.6848 - val_loss: 0.6737 - val_accuracy: 0.7528 - 3s/epoch - 13ms/step
+Epoch 66/200
+234/234 - 3s - loss: 0.8106 - accuracy: 0.6809 - val_loss: 0.6554 - val_accuracy: 0.7573 - 3s/epoch - 13ms/step
+Epoch 67/200
+234/234 - 3s - loss: 0.7932 - accuracy: 0.6918 - val_loss: 0.6818 - val_accuracy: 0.7471 - 3s/epoch - 13ms/step
+Epoch 68/200
+234/234 - 3s - loss: 0.8015 - accuracy: 0.6871 - val_loss: 0.6462 - val_accuracy: 0.7634 - 3s/epoch - 13ms/step
+Epoch 69/200
+234/234 - 3s - loss: 0.8027 - accuracy: 0.6847 - val_loss: 0.6509 - val_accuracy: 0.7587 - 3s/epoch - 13ms/step
+Epoch 70/200
+234/234 - 3s - loss: 0.8012 - accuracy: 0.6846 - val_loss: 0.6750 - val_accuracy: 0.7530 - 3s/epoch - 13ms/step
+Epoch 71/200
+234/234 - 3s - loss: 0.8013 - accuracy: 0.6832 - val_loss: 0.6574 - val_accuracy: 0.7623 - 3s/epoch - 13ms/step
+Epoch 72/200
+234/234 - 3s - loss: 0.7943 - accuracy: 0.6892 - val_loss: 0.6437 - val_accuracy: 0.7637 - 3s/epoch - 13ms/step
+Epoch 73/200
+234/234 - 3s - loss: 0.7982 - accuracy: 0.6900 - val_loss: 0.6567 - val_accuracy: 0.7622 - 3s/epoch - 13ms/step
+Epoch 74/200
+234/234 - 3s - loss: 0.7994 - accuracy: 0.6824 - val_loss: 0.6630 - val_accuracy: 0.7703 - 3s/epoch - 13ms/step
+Epoch 75/200
+234/234 - 3s - loss: 0.7981 - accuracy: 0.6860 - val_loss: 0.6414 - val_accuracy: 0.7648 - 3s/epoch - 12ms/step
+Epoch 76/200
+234/234 - 3s - loss: 0.7885 - accuracy: 0.6855 - val_loss: 0.6918 - val_accuracy: 0.7533 - 3s/epoch - 13ms/step
+Epoch 77/200
+234/234 - 3s - loss: 0.7910 - accuracy: 0.6892 - val_loss: 0.6853 - val_accuracy: 0.7511 - 3s/epoch - 13ms/step
+Epoch 78/200
+234/234 - 3s - loss: 0.7906 - accuracy: 0.6899 - val_loss: 0.6264 - val_accuracy: 0.7808 - 3s/epoch - 12ms/step
+Epoch 79/200
+234/234 - 3s - loss: 0.7885 - accuracy: 0.6880 - val_loss: 0.6448 - val_accuracy: 0.7743 - 3s/epoch - 11ms/step
+Epoch 80/200
+234/234 - 3s - loss: 0.7953 - accuracy: 0.6850 - val_loss: 0.6357 - val_accuracy: 0.7738 - 3s/epoch - 11ms/step
+Epoch 81/200
+234/234 - 3s - loss: 0.7758 - accuracy: 0.6954 - val_loss: 0.6678 - val_accuracy: 0.7558 - 3s/epoch - 11ms/step
+Epoch 82/200
+234/234 - 3s - loss: 0.7878 - accuracy: 0.6937 - val_loss: 0.7021 - val_accuracy: 0.7562 - 3s/epoch - 13ms/step
+Epoch 83/200
+234/234 - 3s - loss: 0.7851 - accuracy: 0.6895 - val_loss: 0.6103 - val_accuracy: 0.7755 - 3s/epoch - 13ms/step
+Epoch 84/200
+234/234 - 3s - loss: 0.7799 - accuracy: 0.6934 - val_loss: 0.6097 - val_accuracy: 0.7819 - 3s/epoch - 13ms/step
+Epoch 85/200
+234/234 - 3s - loss: 0.7819 - accuracy: 0.6903 - val_loss: 0.6355 - val_accuracy: 0.7599 - 3s/epoch - 13ms/step
+Epoch 86/200
+234/234 - 3s - loss: 0.7797 - accuracy: 0.6912 - val_loss: 0.6286 - val_accuracy: 0.7770 - 3s/epoch - 13ms/step
+Epoch 87/200
+234/234 - 3s - loss: 0.7898 - accuracy: 0.6855 - val_loss: 0.6350 - val_accuracy: 0.7721 - 3s/epoch - 12ms/step
+Epoch 88/200
+234/234 - 3s - loss: 0.7824 - accuracy: 0.6907 - val_loss: 0.6462 - val_accuracy: 0.7648 - 3s/epoch - 14ms/step
+Epoch 89/200
+234/234 - 3s - loss: 0.7701 - accuracy: 0.6951 - val_loss: 0.6478 - val_accuracy: 0.7725 - 3s/epoch - 14ms/step
+Epoch 90/200
+234/234 - 3s - loss: 0.7866 - accuracy: 0.6930 - val_loss: 0.6357 - val_accuracy: 0.7682 - 3s/epoch - 12ms/step
+Epoch 91/200
+234/234 - 3s - loss: 0.7777 - accuracy: 0.6893 - val_loss: 0.6337 - val_accuracy: 0.7732 - 3s/epoch - 12ms/step
+Epoch 92/200
+234/234 - 3s - loss: 0.7697 - accuracy: 0.6935 - val_loss: 0.6374 - val_accuracy: 0.7736 - 3s/epoch - 12ms/step
+Epoch 93/200
+234/234 - 3s - loss: 0.7763 - accuracy: 0.6998 - val_loss: 0.6553 - val_accuracy: 0.7654 - 3s/epoch - 13ms/step
+Epoch 94/200
+234/234 - 3s - loss: 0.7769 - accuracy: 0.6928 - val_loss: 0.6501 - val_accuracy: 0.7740 - 3s/epoch - 14ms/step
+Epoch 95/200
+234/234 - 3s - loss: 0.7678 - accuracy: 0.7016 - val_loss: 0.6377 - val_accuracy: 0.7677 - 3s/epoch - 13ms/step
+Epoch 96/200
+234/234 - 3s - loss: 0.7549 - accuracy: 0.7022 - val_loss: 0.6487 - val_accuracy: 0.7706 - 3s/epoch - 13ms/step
+Epoch 97/200
+234/234 - 3s - loss: 0.7750 - accuracy: 0.6963 - val_loss: 0.6349 - val_accuracy: 0.7744 - 3s/epoch - 13ms/step
+Epoch 98/200
+234/234 - 3s - loss: 0.7621 - accuracy: 0.7019 - val_loss: 0.6598 - val_accuracy: 0.7622 - 3s/epoch - 13ms/step
+Epoch 99/200
+234/234 - 3s - loss: 0.7646 - accuracy: 0.7029 - val_loss: 0.6419 - val_accuracy: 0.7685 - 3s/epoch - 13ms/step
+Epoch 100/200
+234/234 - 3s - loss: 0.7700 - accuracy: 0.6970 - val_loss: 0.6639 - val_accuracy: 0.7635 - 3s/epoch - 13ms/step
+Epoch 101/200
+234/234 - 3s - loss: 0.7614 - accuracy: 0.7039 - val_loss: 0.6701 - val_accuracy: 0.7597 - 3s/epoch - 13ms/step
+Epoch 102/200
+234/234 - 3s - loss: 0.7709 - accuracy: 0.6967 - val_loss: 0.6535 - val_accuracy: 0.7691 - 3s/epoch - 13ms/step
+Epoch 103/200
+234/234 - 3s - loss: 0.7614 - accuracy: 0.7017 - val_loss: 0.6783 - val_accuracy: 0.7587 - 3s/epoch - 13ms/step
+Epoch 104/200
+234/234 - 3s - loss: 0.7642 - accuracy: 0.6982 - val_loss: 0.6523 - val_accuracy: 0.7719 - 3s/epoch - 13ms/step
+Epoch 105/200
+234/234 - 3s - loss: 0.7538 - accuracy: 0.7041 - val_loss: 0.6218 - val_accuracy: 0.7774 - 3s/epoch - 13ms/step
+Epoch 106/200
+234/234 - 3s - loss: 0.7650 - accuracy: 0.7017 - val_loss: 0.6199 - val_accuracy: 0.7765 - 3s/epoch - 13ms/step
+Epoch 107/200
+234/234 - 3s - loss: 0.7568 - accuracy: 0.7052 - val_loss: 0.6266 - val_accuracy: 0.7773 - 3s/epoch - 13ms/step
+Epoch 108/200
+234/234 - 3s - loss: 0.7596 - accuracy: 0.7051 - val_loss: 0.6434 - val_accuracy: 0.7714 - 3s/epoch - 13ms/step
+Epoch 109/200
+234/234 - 3s - loss: 0.7570 - accuracy: 0.7019 - val_loss: 0.6473 - val_accuracy: 0.7718 - 3s/epoch - 13ms/step
+Epoch 110/200
+234/234 - 3s - loss: 0.7488 - accuracy: 0.7100 - val_loss: 0.6388 - val_accuracy: 0.7750 - 3s/epoch - 13ms/step
+Epoch 111/200
+234/234 - 3s - loss: 0.7496 - accuracy: 0.7088 - val_loss: 0.6286 - val_accuracy: 0.7715 - 3s/epoch - 13ms/step
+Epoch 112/200
+234/234 - 3s - loss: 0.7649 - accuracy: 0.7005 - val_loss: 0.6247 - val_accuracy: 0.7781 - 3s/epoch - 13ms/step
+Epoch 113/200
+234/234 - 3s - loss: 0.7621 - accuracy: 0.7028 - val_loss: 0.6470 - val_accuracy: 0.7749 - 3s/epoch - 13ms/step
+Epoch 114/200
+234/234 - 3s - loss: 0.7572 - accuracy: 0.7054 - val_loss: 0.6400 - val_accuracy: 0.7733 - 3s/epoch - 13ms/step
+Epoch 115/200
+234/234 - 3s - loss: 0.7495 - accuracy: 0.7074 - val_loss: 0.6155 - val_accuracy: 0.7807 - 3s/epoch - 12ms/step
+Epoch 116/200
+234/234 - 3s - loss: 0.7578 - accuracy: 0.7081 - val_loss: 0.6191 - val_accuracy: 0.7872 - 3s/epoch - 13ms/step
+Epoch 117/200
+234/234 - 3s - loss: 0.7555 - accuracy: 0.7036 - val_loss: 0.6211 - val_accuracy: 0.7787 - 3s/epoch - 13ms/step
+Epoch 118/200
+234/234 - 3s - loss: 0.7491 - accuracy: 0.7063 - val_loss: 0.6257 - val_accuracy: 0.7759 - 3s/epoch - 13ms/step
+Epoch 119/200
+234/234 - 3s - loss: 0.7552 - accuracy: 0.7042 - val_loss: 0.6268 - val_accuracy: 0.7722 - 3s/epoch - 13ms/step
+Epoch 120/200
+234/234 - 3s - loss: 0.7507 - accuracy: 0.7043 - val_loss: 0.6282 - val_accuracy: 0.7758 - 3s/epoch - 13ms/step
+Epoch 121/200
+234/234 - 3s - loss: 0.7447 - accuracy: 0.7121 - val_loss: 0.6407 - val_accuracy: 0.7738 - 3s/epoch - 12ms/step
+Epoch 122/200
+234/234 - 3s - loss: 0.7416 - accuracy: 0.7049 - val_loss: 0.6323 - val_accuracy: 0.7768 - 3s/epoch - 13ms/step
+Epoch 123/200
+234/234 - 3s - loss: 0.7532 - accuracy: 0.7051 - val_loss: 0.6335 - val_accuracy: 0.7742 - 3s/epoch - 14ms/step
+Epoch 124/200
+234/234 - 3s - loss: 0.7519 - accuracy: 0.7058 - val_loss: 0.6422 - val_accuracy: 0.7736 - 3s/epoch - 13ms/step
+WARNING:tensorflow:From C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\site-packages\tf_keras\src\optimizers\__init__.py:317: The name tf.train.Optimizer is deprecated. Please use tf.compat.v1.train.Optimizer instead.
+
+Tiempo total train: 384.4s
+Epoch 1/15
+234/234 - 5s - loss: 0.4576 - accuracy: 0.8211 - val_loss: 0.5760 - val_accuracy: 0.7836 - 5s/epoch - 23ms/step
+Epoch 2/15
+234/234 - 4s - loss: 0.4199 - accuracy: 0.8384 - val_loss: 0.5738 - val_accuracy: 0.7808 - 4s/epoch - 17ms/step
+Epoch 3/15
+234/234 - 4s - loss: 0.4013 - accuracy: 0.8446 - val_loss: 0.6114 - val_accuracy: 0.7796 - 4s/epoch - 17ms/step
+Epoch 4/15
+234/234 - 4s - loss: 0.3878 - accuracy: 0.8518 - val_loss: 0.6118 - val_accuracy: 0.7791 - 4s/epoch - 16ms/step
+Epoch 5/15
+234/234 - 4s - loss: 0.3676 - accuracy: 0.8582 - val_loss: 0.6241 - val_accuracy: 0.7718 - 4s/epoch - 16ms/step
+Epoch 6/15
+234/234 - 4s - loss: 0.3582 - accuracy: 0.8629 - val_loss: 0.6155 - val_accuracy: 0.7819 - 4s/epoch - 17ms/step
+Epoch 7/15
+234/234 - 4s - loss: 0.3446 - accuracy: 0.8693 - val_loss: 0.6130 - val_accuracy: 0.7854 - 4s/epoch - 17ms/step
+Epoch 8/15
+234/234 - 5s - loss: 0.3384 - accuracy: 0.8701 - val_loss: 0.6352 - val_accuracy: 0.7863 - 5s/epoch - 21ms/step
+Epoch 9/15
+234/234 - 7s - loss: 0.3150 - accuracy: 0.8802 - val_loss: 0.7280 - val_accuracy: 0.7617 - 7s/epoch - 30ms/step
+Epoch 10/15
+234/234 - 9s - loss: 0.3096 - accuracy: 0.8785 - val_loss: 0.6682 - val_accuracy: 0.7692 - 9s/epoch - 38ms/step
+Epoch 11/15
+234/234 - 8s - loss: 0.3060 - accuracy: 0.8822 - val_loss: 0.6747 - val_accuracy: 0.7830 - 8s/epoch - 34ms/step
+Epoch 12/15
+234/234 - 5s - loss: 0.2904 - accuracy: 0.8889 - val_loss: 0.6632 - val_accuracy: 0.7902 - 5s/epoch - 20ms/step
+Epoch 13/15
+234/234 - 4s - loss: 0.2857 - accuracy: 0.8939 - val_loss: 0.6983 - val_accuracy: 0.7763 - 4s/epoch - 17ms/step
+Epoch 14/15
+234/234 - 4s - loss: 0.2713 - accuracy: 0.8953 - val_loss: 0.7338 - val_accuracy: 0.7646 - 4s/epoch - 16ms/step
+Epoch 15/15
+234/234 - 4s - loss: 0.2723 - accuracy: 0.8984 - val_loss: 0.7694 - val_accuracy: 0.7584 - 4s/epoch - 17ms/step
+C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\site-packages\tensorflow\lite\python\convert.py:960: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+TFLite INT8: 54.3 KB -> C:\Users\User\Desktop\IoT\export\model_int8.tflite
+{
+  "device": "CPU",
+  "device_log": "Sin GPU utilizable por TensorFlow en esta plataforma (TF>=2.11 en Windows nativo no usa GPU; se requeriria WSL2/DirectML). Entrenamiento 100% en CPU.",
+  "params": 32405,
+  "macs_per_inference": 969312,
+  "tflite_kb": 54.265625,
+  "time_total_s": 384.4303696155548,
+  "epochs_run": 124
+}
+FASE 5 COMPLETA
+EXIT=0

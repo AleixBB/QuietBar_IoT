@@ -1,0 +1,9 @@
+Clips en manifest usable: 42223
+Ventanas tras ventaneo: 1153084
+Ventanas totales: 1153084  (descartadas baja energia: 22655)
+Histograma por clase: {np.int64(0): np.int64(72402), np.int64(1): np.int64(79486), np.int64(2): np.int64(270747), np.int64(3): np.int64(143511), np.int64(4): np.int64(14799), np.int64(5): np.int64(572139)}
+Clips train con agreement<0.9: 3549 (92878 ventanas) -> descartados del entrenamiento
+Tras balanceo por split: {np.str_('test'): {np.int64(0): np.int64(3000), np.int64(1): np.int64(3000), np.int64(2): np.int64(3000), np.int64(3): np.int64(3000), np.int64(4): np.int64(1085), np.int64(5): np.int64(3000)}, np.str_('test2'): {np.int64(0): np.int64(3000), np.int64(1): np.int64(3000), np.int64(2): np.int64(3000), np.int64(3): np.int64(3000), np.int64(4): np.int64(3000), np.int64(5): np.int64(3000)}, np.str_('train'): {np.int64(0): np.int64(3000), np.int64(1): np.int64(3000), np.int64(2): np.int64(3000), np.int64(3): np.int64(3000), np.int64(4): np.int64(3000), np.int64(5): np.int64(3000)}, np.str_('val'): {np.int64(0): np.int64(3000), np.int64(1): np.int64(3000), np.int64(2): np.int64(3000), np.int64(3): np.int64(3000), np.int64(4): np.int64(1510), np.int64(5): np.int64(3000)}}
+Dataset guardado en C:\Users\User\Desktop\IoT\data\processed/dataset.npz  splits={np.str_('test'): 16085, np.str_('test2'): 18000, np.str_('train'): 18000, np.str_('val'): 16510}
+FASE 4 COMPLETA
+EXIT=0
