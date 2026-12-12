@@ -1,5 +1,43 @@
 # Quiet Venue M1 — Document de desenvolupament de la IA (audio + vibració)
 
+## TL;DR
+
+S'ha construït i entrenat **M1**, un classificador TinyML multimodal (àudio + vibració)
+que corre al device i detecta `[fondo, voces, musica, trafico, arrastre]` + flag
+`unknown` (OOD), dins dels límits del ESP32-C6: **0,969 MMAC**, **54,3 KB** INT8 i
+**~90,9 ms** de latència estimada (pressupost: 1 MMAC / 128 KB / 150 ms).
+
+**Tecnologies:** Python (NumPy, librosa), TensorFlow/Keras + TensorFlow Model
+Optimization (**QAT INT8**), TFLite/LiteRT, dataset **FSD50K** (Zenodo), síntesi
+*stick-slip* pròpia, exportació a `.tflite` + headers C per al firmware; demo en
+viu en macOS (Python, sounddevice, IOKit); device de testing amb **Zephyr RTOS +
+nRF52840 DK** (BLE, SAADC, MPU6050); objectiu de producció **ESP32-C6 + TFLite
+Micro**; Edge Impulse només com a opció posterior. Entrenament 100% en CPU.
+
+**Com s'ha fet, en 5 decisions:**
+
+1. **Entrenament fora d'Edge Impulse** (Keras + QAT INT8 → TFLite Micro);
+   Edge Impulse queda com a eina opcional, no com a dependència.
+2. **Dataset base: FSD50K** (llavors reals d'arrossegament: Skidding, Squeak,
+   Drawer), filtrat per llicència (CC0+CC-BY), amb splits per clip i un test-2
+   independent (eval set de FSD50K).
+3. **Vibració sintètica stick-slip sincronitzada** amb els onsets de l'àudio real +
+   simulació del sensor LIS3DH del datasheet; *modality dropout* per entrenar amb
+   clips només-àudio. Sense àudio cru en cap artefacte final (GDPR).
+4. **Entrenat 100% en CPU en ~6,5 min** (124 èpoques): el GPU (RTX 5060,
+   Blackwell sm_120, incompatible amb els wheels oficials de TF) no era
+   necessari per a un model de 32.405 paràmetres.
+5. **Gate OOD per confiança calibrada** (llindar al percentil 95 del pool OOD,
+   TPR ~95%) + bias per classe calibrat sobre validació.
+
+**Resultats:** F1 macro **0,832** (test) / **0,731** (test-2 independent), amb la
+classe crítica **arrastre a 0,98-1,00**; paritat float vs INT8 de només **0,014
+punts**. Demo en viu verificada amb micròfon real (`demo/`); pendent principal:
+portar el model a l'ESP32-C6, la campanya de camp amb mòbil/LIS3DH real i millorar
+les confusions fondo↔trafico del test-2.
+
+---
+
 Aquest document explica com s'ha desenvolupat el component d'intel·ligència artificial
 del projecte Quiet Venue: el classificador TinyML multimodal **M1** que corre al
 device i que detecta la font del soroll d'una terrassa (veus, trànsit, música,
@@ -33,6 +71,32 @@ inviolables, governen tot el pipeline):
 | Latència features + inferència | ≤ 150 ms | ~90,9 ms estimats a 160 MHz |
 | Finestra d'àudio | 0,5 s @ 16 kHz (8.000 mostres int16) | igual |
 | Paritat float vs INT8 | pèrdua < 2 punts de F1 macro | 0,014 punts |
+
+### Compatibilitat amb el device de testing (nRF52840 DK)
+
+El rig de proves (`QuietVenue_devic/`) fa servir el **nRF52840 DK** (Cortex-M4F
+@ 64 MHz amb instruccions DSP, 256 KB RAM, 1 MB flash, Zephyr RTOS + BLE,
+microfon Grove analògic via SAADC i MPU6050 per I2C). El pressupost de M1
+**és compatible** amb aquesta placa:
+
+| Recurs | M1 necessita | nRF52840 DK disponible | Veredicte |
+|---|---|---|---|
+| Flash pel model INT8 | 54,3 KB | 1 MB (amb app Zephyr + BLE) | OK |
+| RAM activa TinyML | ~76 KB (arena ~52 + buffers ~24) | 256 KB (queda lloc amb Zephyr + BLE) | OK |
+| Compute per inferència | 0,969 MMAC | Cortex-M4F + kernels **CMSIS-NN** int8 | OK |
+
+- **Latència**: els 90,9 ms estimats eren pel RISC-V del C6 amb kernels genèrics
+  (15 cicles/MAC @ 160 MHz). El Cortex-M4F té DSP (SMLAD) i TFLite Micro disposa
+  de kernels CMSIS-NN optimitzats per a int8 (~2-6 cicles/MAC), de manera que
+  la inferència al nRF52840 s'estima en **~25-90 ms @ 64 MHz**, dins del
+  pressupost de 150 ms.
+- **Condició tècnica**: integrar TFLite Micro al projecte Zephyr amb CMSIS-NN
+  actiu; amb els kernels de referència genèrics (10-20 cicles/MAC a 64 MHz) es
+  superarien els 150 ms.
+- **Diferències del rig (acceptables per a testing, no per a producció)**: el
+  micròfon és analògic via SAADC (no PDM MP34DT05-A) i l'acceleròmetre és un
+  MPU6050 (no LIS3DH): el pipeline de features és idèntic, però hi ha un petit
+  *domain shift* acústic que el fine-tuning amb dades reals del rig corregirà.
 
 ---
 
