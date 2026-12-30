@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="ca">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuietVenue · Control acústic urbà en temps real</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root {
+        --bg-canvas: #f6f7f9;
+        --bg-surface: #ffffff;
+        --bg-subtle: #f1f3f7;
+        --border-hairline: #e2e6ee;
+        --ink-primary: #0f172a;
+        --ink-secondary: #475569;
+        --ink-muted: #64748b;
+        --brand-cobalt: #1d4ed8;
+        --brand-cyan: #0891b2;
+        --brand-violet: #6d28d9;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background-color: var(--bg-canvas);
+        color: var(--ink-primary);
+        font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 0.9375rem;
+        line-height: 1.6;
+        margin: 0;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      h1, h2, h3, .font-display {
+        font-family: 'Space Grotesk', system-ui, sans-serif;
+        letter-spacing: -0.025em;
+      }
+
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      #acoustic-wave-canvas {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .site-header {
+        transition: background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                    border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                    box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .site-header.scrolled {
+        background-color: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom-color: var(--border-hairline);
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      }
+
+      .arch-card {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: 12px;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+        transition: border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                    box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .arch-card-link:hover {
+        border-color: #cbd5e1;
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+        transform: translateY(-2px);
+      }
+
+      .btn-primary {
+        background-color: var(--brand-cobalt);
+        color: #ffffff;
+        border-radius: 8px;
+        transition: background-color 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+                    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .btn-primary:hover {
+        background-color: #1e40af;
+        transform: translateY(-1px);
+      }
+
+      details.benefit-row summary {
+        list-style: none;
+      }
+
+      details.benefit-row summary::-webkit-details-marker {
+        display: none;
+      }
+
+      details.benefit-row .chevron {
+        transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      details.benefit-row[open] .chevron {
+        transform: rotate(180deg);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .site-header,
+        .arch-card,
+        .btn-primary,
+        details.benefit-row .chevron {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body class="min-h-screen flex flex-col justify-between">
+    <canvas id="acoustic-wave-canvas" aria-hidden="true"></canvas>
+
+    <!-- Capçalera fixa minimalista sobre y = 0 -->
+    <header
+      id="top-header"
+      class="site-header fixed top-0 inset-x-0 z-40 border-b border-transparent"
+    >
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+        <a
+          href="https://quietvenue-backend-uab-avdfehandwdrf3dm.spaincentral-01.azurewebsites.net/"
+          title="Pàgina principal de QuietVenue"
+          class="flex items-center gap-3 shrink-0 group"
+        >
+          <img
+            src="/logo-qv.png"
+            alt="Logotip QuietVenue"
+            class="w-9 h-9 object-contain shrink-0 transition-transform duration-200 group-hover:scale-105"
+          />
+          <span class="font-display text-lg font-bold text-[#0F172A] tracking-tight">
+            QuietVenue
+          </span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-[#475569]">
+          <a href="/bar/" class="hover:text-[#0F172A] transition-colors duration-150">Panell del bar</a>
+          <a href="/ajuntament/" class="hover:text-[#0F172A] transition-colors duration-150">Observatori</a>
+          <a href="#qui-som" class="hover:text-[#0F172A] transition-colors duration-150">Com funciona</a>
+          <a href="#contacte" class="hover:text-[#0F172A] transition-colors duration-150">Equip</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="relative z-10 flex-1">
+      <!-- Hero arquitectònic centrat (sense hero card ni barra KPI adjunta) -->
+      <section class="pt-32 pb-16 sm:pt-40 sm:pb-24 px-5 sm:px-8">
+        <div class="max-w-4xl mx-auto text-center">
+          <h1
+            class="font-display font-bold text-[#0F172A] mx-auto"
+            style="font-size: clamp(2.4rem, 5.2vw, 4.25rem); line-height: 1.03; letter-spacing: -0.035em"
+          >
+            Control acústic en temps real per a terrasses urbanes
+          </h1>
+          <p class="mt-5 text-[15px] sm:text-base text-[#475569] max-w-xl mx-auto leading-relaxed">
+            Mesura decibels i vibracions sense gravar àudio i coordina bars i ajuntaments en segons.
+          </p>
+          <div class="mt-8 flex justify-center">
+            <a
+              href="/ajuntament/"
+              class="btn-primary inline-flex items-center gap-2.5 px-6 py-3 text-sm font-semibold"
+            >
+              <span>Obrir l&apos;observatori</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Accessos directes als dos panells -->
+      <section class="max-w-6xl mx-auto px-5 sm:px-8 pb-14">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <a href="/bar/" class="arch-card arch-card-link p-7 sm:p-8 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between gap-4">
+                <span class="text-[13px] font-semibold text-[#0891B2]">
+                  Responsables i personal de sala
+                </span>
+                <span class="w-8 h-8 rounded-lg bg-[#F1F3F7] text-[#0F172A] flex items-center justify-center text-sm font-semibold group-hover:bg-[#1D4ED8] group-hover:text-white transition-colors duration-200">
+                  &rarr;
+                </span>
+              </div>
+              <h2 class="text-xl font-bold text-[#0F172A] mt-4">
+                Panell del bar (QuietBar)
+              </h2>
+              <p class="text-[15px] text-[#475569] mt-2 max-w-[60ch]">
+                Plànol interactiu de taules, estat acústic en directe, bateria dels nodes i històric de 14 dies.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-[#E2E6EE] text-[13px] font-semibold text-[#1D4ED8]">
+              Accedir a /bar/
+            </div>
+          </a>
+
+          <a href="/ajuntament/" class="arch-card arch-card-link p-7 sm:p-8 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between gap-4">
+                <span class="text-[13px] font-semibold text-[#6D28D9]">
+                  Administració municipal
+                </span>
+                <span class="w-8 h-8 rounded-lg bg-[#F1F3F7] text-[#0F172A] flex items-center justify-center text-sm font-semibold group-hover:bg-[#1D4ED8] group-hover:text-white transition-colors duration-200">
+                  &rarr;
+                </span>
+              </div>
+              <h2 class="text-xl font-bold text-[#0F172A] mt-4">
+                Observatori de Molins de Rei
+              </h2>
+              <p class="text-[15px] text-[#475569] mt-2 max-w-[60ch]">
+                Mapa geogràfic de les 64 terrasses actives, classificació sonora per IA i configuració remota de límits.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-[#E2E6EE] text-[13px] font-semibold text-[#1D4ED8]">
+              Accedir a /ajuntament/
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Estat del núvol i base de dades persistent -->
+      <section class="max-w-6xl mx-auto px-5 sm:px-8 pb-16">
+        <div class="arch-card p-6 sm:p-7 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="text-lg font-bold text-[#0F172A]">
+                Estat del servidor i base de dades
+              </h2>
+              <p class="text-[13px] text-[#64748B] mt-0.5">
+                Telemetria persistent preparada per a la xarxa de sensors IoT i històrics de 14 dies.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <a
+                href="/api/database"
+                target="_blank"
+                class="px-3.5 py-2 rounded-lg text-[13px] font-medium bg-[#F1F3F7] text-[#0F172A] hover:bg-[#E2E6EE] transition-colors duration-150"
+              >
+                Inspector JSON (/api/database)
+              </a>
+              <a
+                href="/api/health"
+                target="_blank"
+                class="px-3.5 py-2 rounded-lg text-[13px] font-medium border border-[#E2E6EE] bg-white text-[#475569] hover:text-[#0F172A] transition-colors duration-150"
+              >
+                Health check
+              </a>
+            </div>
+          </div>
+
+          <div
+            id="stats-grid"
+            class="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E2E6EE] border border-[#E2E6EE] rounded-lg bg-[#F6F7F9]"
+          ></div>
+        </div>
+      </section>
+
+      <!-- Secció Qui som i arquitectura de valor -->
+      <section id="qui-som" class="max-w-6xl mx-auto px-5 sm:px-8 pb-16 space-y-8">
+        <div class="arch-card p-7 sm:p-9">
+          <h2 class="text-xl sm:text-2xl font-bold text-[#0F172A]">
+            Tecnologia acústica sense enregistrament per a terrasses sostenibles
+          </h2>
+          <p class="text-[15px] text-[#475569] mt-3 max-w-[65ch] leading-relaxed">
+            QuietVenue combina sensor de soroll i acceleròmetre 3D per mesurar i classificar l&apos;activitat en temps real a les terrasses sense gravar ni transmetre àudio real. Connectem ajuntaments, propietaris, clients i veïnat per transformar la gestió del soroll urbà en convivència basada en dades.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Ajuntaments -->
+          <article class="arch-card p-6 sm:p-7 space-y-4">
+            <div class="border-b border-[#E2E6EE] pb-3.5">
+              <h3 class="text-lg font-bold text-[#0F172A]">
+                Per a ajuntaments i administració pública
+              </h3>
+              <p class="text-[13px] text-[#64748B] mt-0.5">
+                Gestió objectiva de l&apos;ordenança municipal de terrasses
+              </p>
+            </div>
+
+            <div class="divide-y divide-[#E2E6EE]">
+              <details class="benefit-row py-3">
+                <summary class="flex items-center justify-between gap-3 cursor-pointer select-none text-[14px] font-semibold text-[#0F172A]">
+                  <span>Prevenció proactiva de conflictes</span>
+                  <svg class="chevron w-4 h-4 text-[#64748B] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </summary>
+                <p class="mt-2 text-[14px] text-[#475569] max-w-[62ch]">
+                  Resol els excessos de soroll a l&apos;origen abans que derivin en queixes veïnals o intervencions policials.
+                </p>
+              </details>
+
+              <details class="benefit-row py-3">
+                <summary class="flex items-center justify-between gap-3 cursor-pointer select-none text-[14px] font-semibold text-[#0F172A]">
+                  <span>Gestió basada en dades en temps real</span>
+                  <svg class="chevron w-4 h-4 text-[#64748B] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </summary>
+                <p class="mt-2 text-[14px] text-[#475569] max-w-[62ch]">
+                  Ofereix mapes de calor geogràfics (&lt; 4 s de latència) i historials objectius de compliment per aplicar l&apos;ordenança amb seguretat jurídica.
+                </p>
+              </details>
+
+              <details class="benefit-row py-3">
+                <summary class="flex items-center justify-between gap-3 cursor-pointer select-none text-[14px] font-semibold text-[#0F172A]">
+                  <span>Control automatitzat d&apos;horaris i llicències</span>
+                  <svg class="chevron w-4 h-4 text-[#64748B] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </summary>
+                <p class="mt-2 text-[14px] text-[#475569] max-w-[62ch]">
+                  Permet verificar si els locals recullen a l&apos;hora fixada i quantes taules tenen desplegades realment sense requerir rondes presencials.
+                </p>
+              </details>
+
+              <details class="benefit-row py-3">
+                <summary class="flex items-center justify-between gap-3 cursor-pointer select-none text-[14px] font-semibold text-[#0F172A]">
+                  <span>Desplegament massiu a baix cost</span>
+                  <svg class="chevron w-4 h-4 text-[#64748B] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </summary>
+                <p class="mt-2 text-[14px] text-[#475569] max-w-[62ch]">
+                  Costa fins a 20 vegades menys (&lt; 80 €/node) que els sonòmetres professionals o els nodes Smart City de fanal, escalant a places o esdeveniments.
+                </p>
+              </details>
+
+              <details class="benefit-row py-3">
+                <summary class="flex items-center justify-between gap-3 cursor-pointer select-none text-[14px] font-semibold text-[#0F172A]">
+                  <span>Compliment estricte del RGPD</span>
+                  <svg class="chevron w-4 h-4 text-[#64748B] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </summary>
+                <p class="mt-2 text-[14px] text-[#475569] max-w-[62ch]">
+                  El sistema no grava, emmagatzema ni transmet mai àudio real, eliminant riscos legals i rebuig social per vigilància acústica.
+                </p>
+              </details>
+
+              <details class="benefit-row py-3">
+                <summary class="flex items-center justify-between gap-3 cursor-pointer select-none text-[14px] font-semibold text-[#0F172A]">
+                  <span>Intel·ligència urbana afegida</span>
+                  <svg class="chevron w-4 h-4 text-[#64748B] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </summary>
+                <p class="mt-2 text-[14px] text-[#475569] max-w-[62ch]">
+                  Detecta altercats al carrer mitjançant clústers de sensors i permet elaborar mapes microclimàtics a peu de vorera.
+                </p>
+              </details>
+            </div>
+          </article>
+
+          <!-- Propietaris -->
+          <article class="arch-card p-6 sm:p-7 space-y-4">
+            <div class="border-b border-[#E2E6EE] pb-3.5">
+              <h3 class="text-lg font-bold text-[#0F172A]">
+                Per a propietaris de bars i restaurants
+              </h3>
+              <p class="text-[13px] text-[#64748B] mt-0.5">
+                Protecció preventiva i operació àgil a la terrassa
+              </p>
+            </div>
+
+            <div class="divide-y divide-[#E2E6EE]">
+              <details class="benefit-row py-3">
+                <summary class="flex items-center justify-between gap-3 cursor-pointer select-none text-[14px] font-semibold text-[#0F172A]">
+                  <span>Escut contra multes i denúncies</span>
+                  <svg class="chevron w-4 h-4 text-[#64748B] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </summary>
+                <p class="mt-2 text-[14px] text-[#475569] max-w-[62ch]">
+                  Envia alertes discretes a la tauleta del personal en menys de 2 segons indicant quina taula supera el llindar per actuar abans que hi hagi queixes.
+                </p>
+              </details>
+
+              <details class="benefit-row py-3">
+                <summary class="flex items-center justify-between gap-3 cursor-pointer select-none text-[14px] font-semibold text-[#0F172A]">
+                  <span>Autoregulació amable dels clients</span>
+                  <svg class="chevron w-4 h-4 text-[#64748B] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </summary>
+                <p class="mt-2 text-[14px] text-[#475569] max-w-[62ch]">
+                  El semàfor LED sota la taula canvia de color (ambre &lt; 50 ms, vermell &lt; 250 ms) perquè els comensals moderin el to sols.
+                </p>
+              </details>
+
+              <details class="benefit-row py-3">
+                <summary class="flex items-center justify-between gap-3 cursor-pointer select-none text-[14px] font-semibold text-[#0F172A]">
+                  <span>Sense falses alarmes</span>
+                  <svg class="chevron w-4 h-4 text-[#64748B] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </summary>
+                <p class="mt-2 text-[14px] text-[#475569] max-w-[62ch]">
+                  La IA multimodal (sensor de soroll + acceleròmetre 3D) diferencia amb una precisió del 75% entre converses, soroll de carrer i arrossegament de cadires.
+                </p>
+              </details>
+
+              <details class="benefit-row py-3">
+                <summary class="flex items-center justify-between gap-3 cursor-pointer select-none text-[14px] font-semibold text-[#0F172A]">
+                  <span>Més ingressos i agilitat a la sala</span>
+                  <svg class="chevron w-4 h-4 text-[#64748B] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </summary>
+                <p class="mt-2 text-[14px] text-[#475569] max-w-[62ch]">
+                  Incorpora un botó físic per cridar el cambrer o demanar el compte, i avisa en temps real quines taules estan ocupades o pendents de recollir.
+                </p>
+              </details>
+
+              <details class="benefit-row py-3">
+                <summary class="flex items-center justify-between gap-3 cursor-pointer select-none text-[14px] font-semibold text-[#0F172A]">
+                  <span>Instal·lació invisible i sense manteniment constant</span>
+                  <svg class="chevron w-4 h-4 text-[#64748B] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </summary>
+                <p class="mt-2 text-[14px] text-[#475569] max-w-[62ch]">
+                  Dispositiu compacte (11×11×4 cm), sense cables, resistent a la pluja (IP65) i amb 40 a 52 dies d&apos;autonomia per càrrega.
+                </p>
+              </details>
+            </div>
+          </article>
+
+          <!-- Clients -->
+          <article class="arch-card p-6 sm:p-7 space-y-4">
+            <div class="border-b border-[#E2E6EE] pb-3.5">
+              <h3 class="text-lg font-bold text-[#0F172A]">
+                Per als clients de la terrassa
+              </h3>
+              <p class="text-[13px] text-[#64748B] mt-0.5">
+                Privacitat absoluta i millor confort acústic
+              </p>
+            </div>
+
+            <div class="divide-y divide-[#E2E6EE]">
+              <details class="benefit-row py-3">
+                <summary class="flex items-center justify-between gap-3 cursor-pointer select-none text-[14px] font-semibold text-[#0F172A]">
+                  <span>Privacitat garantida al 100%</span>
+                  <svg class="chevron w-4 h-4 text-[#64748B] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </summary>
+                <p class="mt-2 text-[14px] text-[#475569] max-w-[62ch]">
+                  El sensor processa els decibels localment i esborra la memòria a l&apos;instant; mai no s&apos;enregistren ni s&apos;envien converses.
+                </p>
+              </details>
+
+              <details class="benefit-row py-3">
+                <summary class="flex items-center justify-between gap-3 cursor-pointer select-none text-[14px] font-semibold text-[#0F172A]">
+                  <span>Atenció més ràpida i còmoda</span>
+                  <svg class="chevron w-4 h-4 text-[#64748B] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </summary>
+                <p class="mt-2 text-[14px] text-[#475569] max-w-[62ch]">
+                  El botó de crida al cambrer (amb confirmació LED) i l&apos;accés NFC/QR a la carta digital eviten esperes i haver d&apos;aixecar la veu.
+                </p>
+              </details>
+
+              <details class="benefit-row py-3">
+                <summary class="flex items-center justify-between gap-3 cursor-pointer select-none text-[14px] font-semibold text-[#0F172A]">
+                  <span>Ambient més confortable</span>
+                  <svg class="chevron w-4 h-4 text-[#64748B] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </summary>
+                <p class="mt-2 text-[14px] text-[#475569] max-w-[62ch]">
+                  En frenar els crits i el soroll de cadires a les taules del voltant, millora la qualitat acústica per conversar sense molèsties.
+                </p>
+              </details>
+            </div>
+          </article>
+
+          <!-- Veïnat -->
+          <article class="arch-card p-6 sm:p-7 space-y-4">
+            <div class="border-b border-[#E2E6EE] pb-3.5">
+              <h3 class="text-lg font-bold text-[#0F172A]">
+                Per al veïnat i la convivència urbana
+              </h3>
+              <p class="text-[13px] text-[#64748B] mt-0.5">
+                Equilibri sostenible entre el descans i l&apos;activitat econòmica
+              </p>
+            </div>
+
+            <div class="divide-y divide-[#E2E6EE]">
+              <details class="benefit-row py-3">
+                <summary class="flex items-center justify-between gap-3 cursor-pointer select-none text-[14px] font-semibold text-[#0F172A]">
+                  <span>Protecció efectiva del descans</span>
+                  <svg class="chevron w-4 h-4 text-[#64748B] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </summary>
+                <p class="mt-2 text-[14px] text-[#475569] max-w-[62ch]">
+                  Redueix els pics acústics i els impactes de mobiliari en zones d&apos;oci nocturn i restauració.
+                </p>
+              </details>
+
+              <details class="benefit-row py-3">
+                <summary class="flex items-center justify-between gap-3 cursor-pointer select-none text-[14px] font-semibold text-[#0F172A]">
+                  <span>Equilibri sostenible al barri</span>
+                  <svg class="chevron w-4 h-4 text-[#64748B] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </summary>
+                <p class="mt-2 text-[14px] text-[#475569] max-w-[62ch]">
+                  Fa compatible la tranquil·litat residencial amb el manteniment de l&apos;activitat econòmica i les terrasses a l&apos;aire lliure.
+                </p>
+              </details>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Equip de Desenvolupament i Contacte -->
+      <section id="contacte" class="max-w-6xl mx-auto px-5 sm:px-8 pb-16">
+        <div class="arch-card p-6 sm:p-8 space-y-6">
+          <div class="flex flex-wrap items-end justify-between gap-4 border-b border-[#E2E6EE] pb-5">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-bold text-[#0F172A]">
+                Autors del projecte QuietVenue
+              </h2>
+              <p class="text-[15px] text-[#475569] mt-1 max-w-[65ch]">
+                Tens dubtes sobre la implementació, proves pilot o integració amb QuietVenue Cloud Platform? Contacta directament amb qualsevol membre de l&apos;equip:
+              </p>
+            </div>
+            <span class="text-[13px] font-semibold text-[#64748B]">
+              UAB · Grup 6 IoT
+            </span>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-4">
+            <article class="arch-card p-5 w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.75rem)] flex flex-col justify-between gap-4 bg-[#F6F7F9]">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-lg bg-[#0F172A] text-white flex items-center justify-center font-display font-bold text-sm shrink-0">
+                  HP
+                </div>
+                <div class="min-w-0">
+                  <h3 class="text-[15px] font-bold text-[#0F172A] leading-snug">Hug Puig</h3>
+                  <p class="text-[13px] text-[#64748B] leading-snug mt-0.5">Grau en Enginyeria Informàtica</p>
+                </div>
+              </div>
+              <a
+                href="mailto:hugpuig@gmail.com"
+                title="Enviar correu a Hug Puig"
+                class="px-3.5 py-2.5 rounded-lg bg-white border border-[#E2E6EE] flex items-center justify-between gap-2 text-[13px] font-medium text-[#0F172A] hover:border-[#1D4ED8] hover:text-[#1D4ED8] transition-colors duration-150"
+              >
+                <span class="truncate">hugpuig@gmail.com</span>
+                <span class="text-[#1D4ED8] shrink-0" aria-hidden="true">&rarr;</span>
+              </a>
+            </article>
+
+            <article class="arch-card p-5 w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.75rem)] flex flex-col justify-between gap-4 bg-[#F6F7F9]">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-lg bg-[#0891B2] text-white flex items-center justify-center font-display font-bold text-sm shrink-0">
+                  AB
+                </div>
+                <div class="min-w-0">
+                  <h3 class="text-[15px] font-bold text-[#0F172A] leading-snug">Aleix Benet</h3>
+                  <p class="text-[13px] text-[#64748B] leading-snug mt-0.5">Grau en Enginyeria Informàtica</p>
+                </div>
+              </div>
+              <a
+                href="mailto:benetaltona@gmail.com"
+                title="Enviar correu a Aleix Benet"
+                class="px-3.5 py-2.5 rounded-lg bg-white border border-[#E2E6EE] flex items-center justify-between gap-2 text-[13px] font-medium text-[#0F172A] hover:border-[#1D4ED8] hover:text-[#1D4ED8] transition-colors duration-150"
+              >
+                <span class="truncate">benetaltona@gmail.com</span>
+                <span class="text-[#1D4ED8] shrink-0" aria-hidden="true">&rarr;</span>
+              </a>
+            </article>
+
+            <article class="arch-card p-5 w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.75rem)] flex flex-col justify-between gap-4 bg-[#F6F7F9]">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-lg bg-[#1D4ED8] text-white flex items-center justify-center font-display font-bold text-sm shrink-0">
+                  GB
+                </div>
+                <div class="min-w-0">
+                  <h3 class="text-[15px] font-bold text-[#0F172A] leading-snug">Guillem Batllé</h3>
+                  <p class="text-[13px] text-[#64748B] leading-snug mt-0.5">Grau en Enginyeria de Dades</p>
+                </div>
+              </div>
+              <a
+                href="mailto:1676222@uab.cat"
+                title="Enviar correu a Guillem Batllé"
+                class="px-3.5 py-2.5 rounded-lg bg-white border border-[#E2E6EE] flex items-center justify-between gap-2 text-[13px] font-medium text-[#0F172A] hover:border-[#1D4ED8] hover:text-[#1D4ED8] transition-colors duration-150"
+              >
+                <span class="truncate">1676222@uab.cat</span>
+                <span class="text-[#1D4ED8] shrink-0" aria-hidden="true">&rarr;</span>
+              </a>
+            </article>
+
+            <article class="arch-card p-5 w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.75rem)] flex flex-col justify-between gap-4 bg-[#F6F7F9]">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-lg bg-[#4F46E5] text-white flex items-center justify-center font-display font-bold text-sm shrink-0">
+                  ID
+                </div>
+                <div class="min-w-0">
+                  <h3 class="text-[15px] font-bold text-[#0F172A] leading-snug">Ilias Dahchouri Amdahri</h3>
+                  <p class="text-[13px] text-[#64748B] leading-snug mt-0.5">Grau en Enginyeria de Dades</p>
+                </div>
+              </div>
+              <a
+                href="mailto:1673164@uab.cat"
+                title="Enviar correu a Ilias Dahchouri Amdahri"
+                class="px-3.5 py-2.5 rounded-lg bg-white border border-[#E2E6EE] flex items-center justify-between gap-2 text-[13px] font-medium text-[#0F172A] hover:border-[#1D4ED8] hover:text-[#1D4ED8] transition-colors duration-150"
+              >
+                <span class="truncate">1673164@uab.cat</span>
+                <span class="text-[#1D4ED8] shrink-0" aria-hidden="true">&rarr;</span>
+              </a>
+            </article>
+
+            <article class="arch-card p-5 w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.75rem)] flex flex-col justify-between gap-4 bg-[#F6F7F9]">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-lg bg-[#6D28D9] text-white flex items-center justify-center font-display font-bold text-sm shrink-0">
+                  EP
+                </div>
+                <div class="min-w-0">
+                  <h3 class="text-[15px] font-bold text-[#0F172A] leading-snug">Eduardo Pérez Motato</h3>
+                  <p class="text-[13px] text-[#64748B] leading-snug mt-0.5">MATCAD</p>
+                </div>
+              </div>
+              <a
+                href="mailto:Eduardo.PerezMo@autonoma.cat"
+                title="Enviar correu a Eduardo Pérez Motato"
+                class="px-3.5 py-2.5 rounded-lg bg-white border border-[#E2E6EE] flex items-center justify-between gap-2 text-[13px] font-medium text-[#0F172A] hover:border-[#1D4ED8] hover:text-[#1D4ED8] transition-colors duration-150"
+              >
+                <span class="truncate">Eduardo.PerezMo@autonoma.cat</span>
+                <span class="text-[#1D4ED8] shrink-0" aria-hidden="true">&rarr;</span>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="relative z-10 border-t border-[#E2E6EE] bg-white/80">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-3 text-[13px] text-[#64748B]">
+        <span>QuietVenue Cloud Platform · UAB · Grup 6 IoT</span>
+        <span>Pilot Molins de Rei</span>
+      </div>
+    </footer>
+
+    <!-- Script 1: Estat del header i dades Cloud en temps real -->
+    <script>
+      const topHeader = document.getElementById('top-header');
+      function updateHeaderScroll() {
+        if (!topHeader) return;
+        if (window.scrollY > 12) topHeader.classList.add('scrolled');
+        else topHeader.classList.remove('scrolled');
+      }
+      window.addEventListener('scroll', updateHeaderScroll, { passive: true });
+      updateHeaderScroll();
+
+      async function load() {
+        try {
+          const res = await fetch('/api/database');
+          const d = await res.json();
+          document.getElementById('stats-grid').innerHTML = `
+            <div class="p-4">
+              <span class="text-[#64748B] block text-[13px] font-medium">Terrasses actives</span>
+              <strong class="font-display text-lg text-[#0F172A] font-bold tabular-nums mt-0.5 block">${d.recordsSummary.totalVenues} locals</strong>
+            </div>
+            <div class="p-4">
+              <span class="text-[#64748B] block text-[13px] font-medium">Sensors desplegats</span>
+              <strong class="font-display text-lg text-[#0891B2] font-bold tabular-nums mt-0.5 block">${d.recordsSummary.totalTablesMonitored} nodes</strong>
+            </div>
+            <div class="p-4">
+              <span class="text-[#64748B] block text-[13px] font-medium">Lectures PoC</span>
+              <strong class="font-display text-lg text-[#0F172A] font-bold tabular-nums mt-0.5 block">${d.recordsSummary.pocTelemetrySamplesStored} mostres</strong>
+            </div>
+            <div class="p-4">
+              <span class="text-[#64748B] block text-[13px] font-medium">Límit alerta vigent</span>
+              <strong class="font-display text-lg text-[#1D4ED8] font-bold tabular-nums mt-0.5 block">${d.thresholds.soundAlertAdc} ADC (${d.thresholds.soundAlertDba} dBA)</strong>
+            </div>
+          `;
+        } catch (e) {
+          // Dades no disponibles temporalment
+        }
+      }
+      load();
+      setInterval(load, 4000);
+    </script>
+
+    <!-- Script 2: Interactive Acoustic Wave Field (cromaticament alineat al logo) -->
+    <script>
+      (function () {
+        const canvas = document.getElementById('acoustic-wave-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d', { alpha: true });
+        if (!ctx) return;
+
+        const COLORS = {
+          cyan: [8, 145, 178],
+          cobalt: [29, 78, 216],
+          violet: [109, 40, 217]
+        };
+
+        function rgba(rgb, a) {
+          return `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${a.toFixed(4)})`;
+        }
+
+        let width = window.innerWidth || document.documentElement.clientWidth || 1280;
+        let height = window.innerHeight || document.documentElement.clientHeight || 720;
+        let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        const pointer = {
+          targetX: width * 0.5,
+          targetY: height * 0.42,
+          x: width * 0.5,
+          y: height * 0.42,
+          active: false,
+          strength: 0,
+          targetStrength: 0
+        };
+
+        const emitters = [
+          { rx: 0.16, ry: 0.24, freq: 0.5, amp: 1.0, phase: 0.0, tint: 'cyan' },
+          { rx: 0.84, ry: 0.22, freq: 0.42, amp: 0.9, phase: 2.1, tint: 'cobalt' },
+          { rx: 0.52, ry: 0.55, freq: 0.36, amp: 1.05, phase: 4.0, tint: 'cyan' },
+          { rx: 0.22, ry: 0.78, freq: 0.46, amp: 0.85, phase: 1.3, tint: 'cobalt' },
+          { rx: 0.80, ry: 0.76, freq: 0.56, amp: 0.95, phase: 3.4, tint: 'violet' }
+        ];
+
+        function resize() {
+          width = window.innerWidth || document.documentElement.clientWidth || 1280;
+          height = window.innerHeight || document.documentElement.clientHeight || 720;
+          dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          canvas.style.width = width + 'px';
+          canvas.style.height = height + 'px';
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        resize();
+        window.addEventListener('resize', resize, { passive: true });
+
+        window.addEventListener(
+          'pointermove',
+          (e) => {
+            if (typeof e.clientX === 'number' && typeof e.clientY === 'number') {
+              pointer.targetX = e.clientX;
+              pointer.targetY = e.clientY;
+              pointer.active = true;
+              pointer.targetStrength = 1;
+            }
+          },
+          { passive: true }
+        );
+
+        document.addEventListener('mouseleave', () => {
+          pointer.active = false;
+          pointer.targetStrength = 0;
+        });
+
+        function drawFrame(t) {
+          ctx.clearRect(0, 0, width, height);
+
+          // Rings subtils d'emissions acústiques
+          const maxSpan = Math.max(width, height) * 0.38;
+          const ringCount = 4;
+          const segments = 48;
+          for (let eIdx = 0; eIdx < emitters.length; eIdx++) {
+            const e = emitters[eIdx];
+            const ex = e.rx * width + Math.sin(t * 0.25 + e.phase) * 16;
+            const ey = e.ry * height + Math.cos(t * 0.22 + e.phase) * 12;
+            const color = COLORS[e.tint];
+
+            for (let rIdx = 0; rIdx < ringCount; rIdx++) {
+              const progress = (t * 0.11 * e.freq + rIdx / ringCount + e.phase * 0.1) % 1;
+              const radius = 24 + progress * maxSpan * 0.68;
+              const fade = Math.sin(progress * Math.PI);
+              if (fade <= 0.02) continue;
+
+              const baseAlpha = 0.08 * fade;
+              ctx.beginPath();
+              for (let s = 0; s <= segments; s++) {
+                const theta = (s / segments) * Math.PI * 2;
+                const harmonic =
+                  Math.sin(theta * 3 + t * 0.8 + e.phase + rIdx) * (3.5 + progress * 4) +
+                  Math.cos(theta * 5 - t * 0.6 + rIdx) * 2.2;
+                const localR = radius + harmonic * e.amp;
+                const px = ex + Math.cos(theta) * localR;
+                const py = ey + Math.sin(theta) * localR;
+                if (s === 0) ctx.moveTo(px, py);
+                else ctx.lineTo(px, py);
+              }
+              ctx.closePath();
+              ctx.lineWidth = 1.1;
+              ctx.strokeStyle = rgba(color, baseAlpha);
+              ctx.stroke();
+            }
+          }
+
+          // Cintes d'ona horitzontals suaus
+          const ribbons = [
+            { yRatio: 0.26, amp: 14, freq: 0.0075, speed: 0.65, phase: 0.0, color: COLORS.cyan, alpha: 0.11 },
+            { yRatio: 0.30, amp: 10, freq: 0.0105, speed: -0.5, phase: 1.6, color: COLORS.cobalt, alpha: 0.08 },
+            { yRatio: 0.56, amp: 16, freq: 0.0065, speed: 0.55, phase: 3.1, color: COLORS.violet, alpha: 0.07 }
+          ];
+          const stepX = 22;
+          for (let r = 0; r < ribbons.length; r++) {
+            const rb = ribbons[r];
+            const baseY = height * rb.yRatio;
+            ctx.beginPath();
+            for (let x = 0; x <= width + stepX; x += stepX) {
+              const env = 0.55 + 0.45 * Math.sin((x / width) * Math.PI);
+              let y =
+                baseY +
+                (Math.sin(x * rb.freq + t * rb.speed + rb.phase) * rb.amp +
+                  Math.cos(x * rb.freq * 2 - t * rb.speed) * rb.amp * 0.35) *
+                  env;
+              if (pointer.strength > 0.01) {
+                const dx = x - pointer.x;
+                const dy = y - pointer.y;
+                const distSq = dx * dx + dy * dy;
+                if (distSq < 36000) {
+                  const factor = Math.pow(1 - Math.sqrt(distSq) / 190, 2) * pointer.strength;
+                  y += (dy >= 0 ? 1 : -1) * 14 * factor;
+                }
+              }
+              if (x === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.lineWidth = 1.25;
+            ctx.strokeStyle = rgba(rb.color, rb.alpha);
+            ctx.stroke();
+          }
+        }
+
+        if (reducedMotion) {
+          drawFrame(0);
+          return;
+        }
+
+        let lastTime = performance.now();
+        let rafId = null;
+
+        function loop(now) {
+          const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+          lastTime = now;
+          const lerp = 1 - Math.pow(0.002, dt);
+          pointer.x += (pointer.targetX - pointer.x) * lerp;
+          pointer.y += (pointer.targetY - pointer.y) * lerp;
+          pointer.strength += (pointer.targetStrength - pointer.strength) * lerp;
+          drawFrame(now * 0.001);
+          if (!document.hidden) rafId = requestAnimationFrame(loop);
+          else rafId = null;
+        }
+
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden && rafId === null) {
+            lastTime = performance.now();
+            rafId = requestAnimationFrame(loop);
+          } else if (document.hidden && rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+        });
+
+        rafId = requestAnimationFrame(loop);
+      })();
+    </script>
+  </body>
+</html>
